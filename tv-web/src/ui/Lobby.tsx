@@ -162,6 +162,10 @@ function GameCatalog(props: { games: readonly GameManifest[]; selectedId: string
       data-testid="game-catalog"
       data-reveal-rem="6.5"
       onScroll={measure}
+      onWheel={(e) => {
+        // Hosten mit der Maus: senkrechtes Mausrad blättert die waagrechte Spielreihe.
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) e.currentTarget.scrollLeft += e.deltaY;
+      }}
     >
       {props.games.map((g, i) => {
         const selected = g.id === props.selectedId;

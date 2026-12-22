@@ -12,7 +12,7 @@ import type { FastifyInstance } from "fastify";
 describe("Spielregistrierung", () => {
   it("registriert eingebaute Spiele mit eindeutigen IDs", () => {
     const ids = BUILTIN_GAMES.map((g) => g.manifest.id);
-    expect(ids).toEqual(["quiz", "allesodernichts", "schaetzen", "sortiert", "flunkern", "zeichnen", "kennstdu", "wuerdeeher", "stadtland", "spion", "tictactoe", "wortgarten", "schiffe", "viergewinnt", "blockblast"]);
+    expect(ids).toEqual(["quiz", "allesodernichts", "reingefallen", "schaetzen", "drueberdrunter", "sortiert", "flunkern", "zeichnen", "kritzelpost", "ausdruckssache", "kennstdu", "wuerdeeher", "stadtland", "einerbleibt", "spion", "tictactoe", "wortgarten", "schiffe", "viergewinnt", "blockblast"]);
     expect(new Set(ids).size).toBe(ids.length);
   });
 });
@@ -61,7 +61,7 @@ describe("HTTP", () => {
     const res = await app.inject({ method: "GET", url: "/api/catalog" });
     expect(res.statusCode).toBe(200);
     const body = res.json() as { games: Array<{ id: string; minPlayers: number }> };
-    expect(body.games.map((g) => g.id)).toEqual(["quiz", "allesodernichts", "schaetzen", "sortiert", "flunkern", "zeichnen", "kennstdu", "wuerdeeher", "stadtland", "spion", "tictactoe", "wortgarten", "schiffe", "viergewinnt", "blockblast"]);
+    expect(body.games.map((g) => g.id)).toEqual(["quiz", "allesodernichts", "reingefallen", "schaetzen", "drueberdrunter", "sortiert", "flunkern", "zeichnen", "kritzelpost", "ausdruckssache", "kennstdu", "wuerdeeher", "stadtland", "einerbleibt", "spion", "tictactoe", "wortgarten", "schiffe", "viergewinnt", "blockblast"]);
   });
 
   it("liefert Controller unter / mit no-cache und Sicherheitsheadern", async () => {
@@ -120,6 +120,11 @@ describe("HTTP", () => {
     const redirect = await app.inject({ method: "GET", url: "/tv" });
     expect(redirect.statusCode).toBe(301);
     expect(redirect.headers.location).toBe("/tv/");
+    const host = await app.inject({ method: "GET", url: "/host" });
+    expect(host.statusCode).toBe(302);
+    expect(host.headers.location).toBe("/tv/");
+    // QR-Scanner der PWA braucht die Kamera.
+    expect(host.headers["permissions-policy"]).toContain("camera=(self)");
   });
 
   it("fehlende Dateien → 404 statt index.html; /ws ohne Upgrade → 426", async () => {

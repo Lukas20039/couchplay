@@ -18,4 +18,9 @@ export const CONTROLLER_VIEWS: Record<string, ViewModuleLoader<ControllerViewFac
   spion: () => import("@couchplay/game-spion/controller"),
   viergewinnt: () => import("@couchplay/game-viergewinnt/controller"),
   allesodernichts: () => import("@couchplay/game-allesodernichts/controller"),
+  kritzelpost: () => import("@couchplay/game-kritzelpost/controller"),
+  drueberdrunter: () => import("@couchplay/game-drueberdrunter/controller"),
+  ausdruckssache: () => import("@couchplay/game-ausdruckssache/controller"),
+  reingefallen: () => import("@couchplay/game-reingefallen/controller"),
+  einerbleibt: () => import("@couchplay/game-einerbleibt/controller"),
 };

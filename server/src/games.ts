@@ -15,5 +15,10 @@ import wortgarten from "@couchplay/game-wortgarten/server";
 import stadtland from "@couchplay/game-stadtland/server";
 import spion from "@couchplay/game-spion/server";
 import viergewinnt from "@couchplay/game-viergewinnt/server";
+import kritzelpost from "@couchplay/game-kritzelpost/server";
+import drueberdrunter from "@couchplay/game-drueberdrunter/server";
+import ausdruckssache from "@couchplay/game-ausdruckssache/server";
+import reingefallen from "@couchplay/game-reingefallen/server";
+import einerbleibt from "@couchplay/game-einerbleibt/server";
 
-export const BUILTIN_GAMES: readonly AnyGameDefinition[] = [quiz, allesodernichts, schaetzen, sortiert, flunkern, zeichnen, kennstdu, wuerdeeher, stadtland, spion, tictactoe, wortgarten, schiffe, viergewinnt, blockblast];
+export const BUILTIN_GAMES: readonly AnyGameDefinition[] = [quiz, allesodernichts, reingefallen, schaetzen, drueberdrunter, sortiert, flunkern, zeichnen, kritzelpost, ausdruckssache, kennstdu, wuerdeeher, stadtland, einerbleibt, spion, tictactoe, wortgarten, schiffe, viergewinnt, blockblast];

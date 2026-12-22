@@ -1,0 +1,79 @@
+// Orte, Gebäude, Reisen. Format siehe ../schema.ts – neue Zeilen nur anhängen!
+export const ORTE = `
+1z Schule: lernen, Lehrer, Klasse
+1z Kirche: beten, Turm, Sonntag
+1z Strand: Meer, Sand, Handtuch
+1z Zoo: Tiere, Käfig, Schönbrunn
+1z Spital: krank, Arzt, Operation
+1z Bahnhof: Zug, Gleis, warten
+1zp Kino: Film, Leinwand, Popcorn
+1z Bauernhof: Kühe, Stall, Traktor
+1z Schloss: König, Türme, wohnen
+1z Spielplatz: Kinder, Rutsche, Sandkiste
+1z Insel: Wasser, Palme, rundherum
+1z Brücke: Fluss, drüber, Ufer
+1z Zelt: schlafen, Camping, Stange
+1zp Schwimmbad: Wasser, Becken, Rutsche
+1z Berg: hoch, Gipfel, wandern
+1z Wald: Bäume, Schwammerl, Reh
+2z Flughafen: Koffer, Start, Terminal
+2zp Supermarkt: einkaufen, Kassa, Wagerl
+2z Leuchtturm: Meer, Licht, Schiffe
+2z Friedhof: Grab, tot, Kerzen
+2z Tankstelle: Benzin, Auto, Diesel
+2zp Fitnessstudio: trainieren, Gewichte, schwitzen
+2z Kreisverkehr: Auto, rundherum, Ausfahrt
+2zp Lift: Stock, Knopf, steckenbleiben
+2z Zebrastreifen: Straße, weiß, Fußgänger
+2zp Museum: Bilder, alt, Führung
+2z Baustelle: Kran, Lärm, Helm
+2zp Bibliothek: Bücher, leise, ausborgen
+2z Windmühle: Holland, Flügel, Mehl
+2z Pyramide: Ägypten, Dreieck, Pharao
+2z Eiffelturm: Paris, Stahl, hoch
+2z Campingplatz: Zelt, Wohnwagen, Urlaub
+2z Hafen: Schiffe, anlegen, Kräne
+2zp Sauna: schwitzen, heiß, nackt
+2zp Tanzschule: Walzer, Kurs, Paare
+2z Burgruine: Ritter, kaputt, alt
+2zp Freiheitsstatue: New York, Fackel, grün
+2z Schiefer Turm von Pisa: Italien, umfallen, gerade
+2z Tunnel: dunkel, Berg, durchfahren
+2 Parkplatz: Auto, abstellen, Schein
+2z Weinkeller: Fass, kühl, Flaschen
+2z Dachboden: oben, Haus, Gerümpel
+3 Finanzamt: Steuer, zahlen, Formular
+3zp Wartezimmer: Arzt, sitzen, Zeitschrift
+3 Pfandhaus: Geld, Schmuck, leihen
+3zp Escape Room: Rätsel, eingesperrt, Schlüssel
+3 Fundamt: verloren, suchen, abholen
+3zp Umkleidekabine: anprobieren, Vorhang, Gewand
+3 Raststätte: Autobahn, Pause, Klo
+3 Selbstbedienungskassa: Supermarkt, scannen, allein
+3z Labyrinth: verirren, Ausgang, Irrgarten
+3z Venedig: Gondel, Italien, Kanäle
+3 Äquator: Erde, Mitte, heiß
+3 Wüste Sahara: Sand, Afrika, Kamel
+3z Chinesische Mauer: lang, Asien, Weltraum
+3z Nordpol: Eisbär, kalt, oben
+3zp Zollkontrolle: Grenze, Koffer, schmuggeln
+3 Klassenzimmer: Schule, Tafel, Bankreihe
+3zp Zahnarztpraxis: bohren, Angst, Mund
+3 Hotelrezeption: Schlüssel, einchecken, Glocke
+3z Autobahnausfahrt: abfahren, Schild, verpassen
+3 Sackgasse: Straße, Ende, umdrehen
+3 Fußgängerzone: einkaufen, Auto, Geschäfte
+3zp Rolltreppe: hinauf, stehen, Kaufhaus
+3 Zugabteil: Bahn, Sitze, sechs
+2z Garage: Auto, Tor, abstellen
+2z Iglu: Schnee, rund, Kälte
+2z Baumhaus: Kinder, klettern, Holz
+2z Gewächshaus: Pflanzen, Glas, warm
+2z Kinderzimmer: Spielsachen, aufräumen, Bett
+2zp Bushaltestelle: warten, Fahrplan, einsteigen
+2z Zirkuszelt: Clown, Manege, Akrobaten
+1zp Klo: Papier, Spülung, sitzen
+1z Garten: Blumen, Wiese, Zaun
+1z Haus: wohnen, Dach, Tür
+1zp Disco: tanzen, Musik, Nacht
+`;

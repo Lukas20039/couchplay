@@ -20,7 +20,7 @@ const KEEP_CACHES = 2;
 const PRECACHE = __PRECACHE__;
 const SHELL = "/index.html";
 
-const BYPASS = [/^\/ws(\/|$)/, /^\/api(\/|$)/, /^\/tv(\/|$)/, /^\/healthz$/, /^\/sw\.js$/];
+const BYPASS = [/^\/ws(\/|$)/, /^\/api(\/|$)/, /^\/tv(\/|$)/, /^\/host$/, /^\/healthz$/, /^\/sw\.js$/];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

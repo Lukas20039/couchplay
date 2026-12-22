@@ -1,6 +1,7 @@
 # CouchPlay – Deployment
 
-Der Game-Server ist ein einzelner Container. Er liefert die TV-Web-UI (`/tv/`), die
+Der Game-Server ist ein einzelner Container. Er liefert die TV-Web-UI (`/tv/`, zum Hosten
+im Browser auch über die Kurzadresse `/host`), die
 Controller-PWA (`/`, `/j/<code>`), den WebSocket-Endpoint (`/ws`), den Spielkatalog
 (`/api/catalog`) und den Healthcheck (`/healthz`). Räume liegen nur im Speicher –
 eine Instanz pro Domain, kein Sticky-Session-Cluster.
@@ -41,6 +42,9 @@ Ungültige Werte führen beim Start zu einer klaren Fehlermeldung (zod-Validieru
 
 - **iOS** installiert die Controller-PWA („Zum Home-Bildschirm") nur über HTTPS, Service
   Worker und `wss://` brauchen einen sicheren Kontext.
+- Der **QR-Scanner in der PWA** bekommt die Live-Kamera nur über HTTPS (oder `localhost`). Ohne HTTPS bietet er
+  stattdessen an, ein Foto vom Code zu machen. Setzt der Proxy eine eigene `Permissions-Policy`, muss sie
+  `camera=(self)` erlauben.
 - Der Server selbst spricht nur HTTP. TLS übernimmt ein Reverse-Proxy davor.
 - Der Proxy muss **WebSocket-Upgrades** auf `/ws` durchreichen und lange Verbindungen
   erlauben (Server-Heartbeat alle 15 s, Timeout ≥ 60 s genügt).

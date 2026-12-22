@@ -15,6 +15,8 @@ export interface AppController {
   goToProfile(): void;
   goToCode(): void;
   join(name: string, avatar: AvatarId): void;
+  /** Gescannter Raumcode: wie beim Join-Link – mit gespeichertem Profil sofort beitreten. */
+  joinScanned(code: string): void;
   /** Eigenen Namen/Avatar in Lobby/Ergebnis ändern (player.update). */
   updateProfile(name: string, avatar: AvatarId): boolean;
   /** Automatischen Beitritt abbrechen → Name/Avatar-Seite. */
@@ -152,6 +154,15 @@ export function createApp(opts: AppOptions = {}): AppController {
       saveProfile({ name, avatar });
       lastAvatar = avatar;
       store.dispatch({ type: "joinStart", name });
+      connection.join(code, name, avatar);
+    },
+    joinScanned(code) {
+      store.dispatch({ type: "code", code });
+      const { name, avatar } = loadProfile();
+      if (!name || !avatar) return store.dispatch({ type: "step", step: "profile" });
+      autoRetried = false;
+      lastAvatar = avatar;
+      store.dispatch({ type: "joinStart", name, auto: true });
       connection.join(code, name, avatar);
     },
     cancelAutoJoin() {

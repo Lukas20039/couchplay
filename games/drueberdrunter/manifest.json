@@ -1,0 +1,33 @@
+{
+  "id": "drueberdrunter",
+  "name": "Drüber oder drunter",
+  "description": "Höher, länger, älter? Fährt der Lift hinauf oder hinunter? Tippt gemeinsam, ob der nächste Wert drüber oder drunter liegt, sammelt Serien und verdoppelt im richtigen Moment.",
+  "version": "0.1.0",
+  "minPlayers": 1,
+  "maxPlayers": 8,
+  "botSupport": false,
+  "accentColor": "#35c2a5",
+  "icon": "↕️",
+  "settings": [
+    {
+      "type": "multiselect",
+      "key": "categories",
+      "label": "Themen",
+      "options": [
+        { "value": "oesterreich", "label": "Österreich" },
+        { "value": "erde", "label": "Erde & Natur" },
+        { "value": "bauwerke", "label": "Bauwerke & Technik" },
+        { "value": "tiere", "label": "Tiere" },
+        { "value": "laender", "label": "Länder & Städte" },
+        { "value": "geschichte", "label": "Geschichte & Erfindungen" },
+        { "value": "kultur", "label": "Kultur & Sport" },
+        { "value": "wissenschaft", "label": "Weltall & Wissenschaft" }
+      ],
+      "default": ["oesterreich", "erde", "bauwerke", "tiere", "laender", "geschichte", "kultur", "wissenschaft"],
+      "minSelected": 1
+    },
+    { "type": "number", "key": "rounds", "label": "Runden", "min": 1, "max": 8, "step": 1, "default": 3 },
+    { "type": "number", "key": "steps", "label": "Vergleiche pro Runde", "min": 5, "max": 10, "step": 1, "default": 8 },
+    { "type": "number", "key": "answerSeconds", "label": "Bedenkzeit (Sekunden)", "min": 5, "max": 30, "step": 5, "default": 15 }
+  ]
+}

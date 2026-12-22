@@ -63,7 +63,7 @@ export function registerSecurityHeaders(app: FastifyInstance, scriptHashes: read
     reply.header("Referrer-Policy", "no-referrer");
     reply.header("X-Frame-Options", "DENY");
     reply.header("Cross-Origin-Opener-Policy", "same-origin");
-    reply.header("Permissions-Policy", "geolocation=(), microphone=(), payment=(), usb=()");
+    reply.header("Permissions-Policy", "camera=(self), geolocation=(), microphone=(), payment=(), usb=()");
     return payload;
   });
 }

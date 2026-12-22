@@ -31,6 +31,28 @@ export const de = {
     linkRoomGone: "Diesen Raum gibt es nicht mehr. Gib den Code ein, der jetzt auf dem Fernseher steht.",
   },
 
+  scan: {
+    open: "📷 QR-Code scannen",
+    title: "QR-Code scannen",
+    aim: "Halte die Kamera auf den QR-Code am Bildschirm.",
+    notOurs: "Das ist kein CouchPlay-Code. Nimm den QR-Code aus der Lobby.",
+    photo: "📷 QR-Code fotografieren",
+    photoEmpty: "Auf dem Foto ist kein QR-Code zu erkennen. Geh näher heran.",
+    reading: "Foto wird gelesen …",
+    close: "Code selbst eingeben",
+    problems: {
+      insecure: "Die Live-Kamera geht nur über HTTPS. Mach stattdessen ein Foto vom QR-Code.",
+      denied: "Die Kamera ist für diese Seite nicht erlaubt. Mach ein Foto oder gib die Kamera in den Browser-Einstellungen frei.",
+      missing: "Keine Kamera gefunden. Du kannst ein Foto vom QR-Code auswählen.",
+      failed: "Die Kamera lässt sich nicht starten. Mach stattdessen ein Foto vom QR-Code.",
+    },
+  },
+
+  host: {
+    /** Link auf /tv/: dieses Gerät wird zum großen Bildschirm. */
+    open: "🖥️ Spiel auf diesem Bildschirm hosten",
+  },
+
   lobby: {
     waiting: "Warte auf Start",
     waitingHost: (name: string) => `${name} wählt das Spiel und startet.`,

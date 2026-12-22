@@ -54,7 +54,52 @@ body {
   font-size: 1.6rem;
 }
 #app {
+  position: relative;
   height: 100%;
+}
+/* Browserfenster ohne 16:9: gleiches Bild wie am Fernseher, mittig mit Rand (1rem bleibt 1/60 der Bildhöhe). */
+@media (max-aspect-ratio: 16/9) {
+  html {
+    font-size: calc(100vw / 106.6667);
+  }
+  #app {
+    height: 56.25vw;
+    top: calc((100vh - 56.25vw) / 2);
+  }
+}
+@media (min-aspect-ratio: 16/9) {
+  #app {
+    width: 177.7778vh;
+    margin: 0 auto;
+  }
+}
+.browser-bar {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  padding: 0.5rem;
+  border-radius: 0 0 1.4rem 1.4rem;
+  background: rgba(18, 15, 36, 0.92);
+  box-shadow: 0 0.4rem 1.6rem rgba(0, 0, 0, 0.45);
+}
+.browser-bar__btn {
+  margin: 0 0.3rem;
+  padding: 0.6rem 1.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.browser-bar__btn:hover {
+  background: var(--primary);
 }
 h1,
 h2 {

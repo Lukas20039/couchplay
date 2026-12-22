@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { Brand } from "../components/common.js";
 import { AvatarGrid } from "../components/AvatarGrid.js";
 import { InstallHint } from "../components/InstallHint.js";
+import { QrScanner } from "../components/QrScanner.js";
 import { useApp, useAppState } from "../hooks.js";
 import { errorText, t } from "../i18n/index.js";
 import { activeCell, codeCells, isCodeComplete, nextCode } from "../lib/codeInput.js";
@@ -40,6 +41,7 @@ function CodeStep() {
   const s = useAppState();
   const inputRef = useRef<HTMLInputElement>(null);
   const [focused, setFocused] = useState(false);
+  const [scanning, setScanning] = useState(false);
   const cells = codeCells(s.code);
   const cursor = activeCell(s.code);
   const complete = isCodeComplete(s.code);
@@ -114,13 +116,28 @@ function CodeStep() {
         <p id="code-hint" class={`hint${error ? " hint--error" : ""}`} data-testid="join-error" role={error ? "alert" : undefined}>
           {error ?? t.join.codeHint}
         </p>
+        <button type="button" class="btn btn--ghost join__scan" data-testid="scan-open" onClick={() => setScanning(true)}>
+          {t.scan.open}
+        </button>
       </section>
       <footer class="actions">
         <InstallHint />
         <button type="button" class="btn btn--primary" data-testid="code-next" disabled={!complete} onClick={() => app.goToProfile()}>
           {t.join.next}
         </button>
+        <a class="link link--quiet join__host" href="/tv/" data-testid="host-link">
+          {t.host.open}
+        </a>
       </footer>
+      {scanning && (
+        <QrScanner
+          onClose={() => setScanning(false)}
+          onCode={(code) => {
+            setScanning(false);
+            app.joinScanned(code);
+          }}
+        />
+      )}
     </main>
   );
 }

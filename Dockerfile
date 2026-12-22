@@ -34,6 +34,11 @@ COPY games/stadtland/package.json games/stadtland/
 COPY games/spion/package.json games/spion/
 COPY games/viergewinnt/package.json games/viergewinnt/
 COPY games/allesodernichts/package.json games/allesodernichts/
+COPY games/kritzelpost/package.json games/kritzelpost/
+COPY games/drueberdrunter/package.json games/drueberdrunter/
+COPY games/ausdruckssache/package.json games/ausdruckssache/
+COPY games/reingefallen/package.json games/reingefallen/
+COPY games/einerbleibt/package.json games/einerbleibt/
 COPY server/package.json server/
 COPY tv-web/package.json tv-web/
 COPY controller-pwa/package.json controller-pwa/
@@ -73,6 +78,11 @@ COPY --from=build /app/games/stadtland/package.json games/stadtland/
 COPY --from=build /app/games/spion/package.json games/spion/
 COPY --from=build /app/games/viergewinnt/package.json games/viergewinnt/
 COPY --from=build /app/games/allesodernichts/package.json games/allesodernichts/
+COPY --from=build /app/games/kritzelpost/package.json games/kritzelpost/
+COPY --from=build /app/games/drueberdrunter/package.json games/drueberdrunter/
+COPY --from=build /app/games/ausdruckssache/package.json games/ausdruckssache/
+COPY --from=build /app/games/reingefallen/package.json games/reingefallen/
+COPY --from=build /app/games/einerbleibt/package.json games/einerbleibt/
 COPY --from=build /app/server/package.json server/
 COPY --from=build /app/tv-web/package.json tv-web/
 COPY --from=build /app/controller-pwa/package.json controller-pwa/

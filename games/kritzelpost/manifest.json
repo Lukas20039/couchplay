@@ -1,0 +1,16 @@
+{
+  "id": "kritzelpost",
+  "name": "Kritzelpost",
+  "description": "Stille Post mit Stift: Alle schreiben einen Satz, der Nächste zeichnet ihn, der Übernächste beschreibt nur das Bild. Am Ende stellt der Fernseher zu, was daraus geworden ist.",
+  "version": "0.1.0",
+  "minPlayers": 3,
+  "maxPlayers": 8,
+  "botSupport": false,
+  "accentColor": "#ff7a66",
+  "icon": "✉️",
+  "settings": [
+    { "type": "number", "key": "stations", "label": "Stationen pro Brief (höchstens so viele wie Mitspieler)", "min": 3, "max": 8, "step": 1, "default": 6 },
+    { "type": "number", "key": "drawSeconds", "label": "Zeichenzeit (Sekunden)", "min": 40, "max": 120, "step": 20, "default": 80 },
+    { "type": "number", "key": "writeSeconds", "label": "Schreibzeit (Sekunden)", "min": 30, "max": 75, "step": 15, "default": 45 }
+  ]
+}

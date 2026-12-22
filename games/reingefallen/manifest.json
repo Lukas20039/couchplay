@@ -1,0 +1,35 @@
+{
+  "id": "reingefallen",
+  "name": "Reingefallen!",
+  "description": "Schnelle Aufgaben mit Haken: genau lesen, richtig tippen – oder die Finger davon lassen. Wer hudelt, sitzt in der Falle.",
+  "version": "0.1.0",
+  "minPlayers": 1,
+  "maxPlayers": 8,
+  "botSupport": false,
+  "accentColor": "#b6e33d",
+  "icon": "🪤",
+  "settings": [
+    { "type": "number", "key": "tasks", "label": "Anzahl Aufgaben", "min": 10, "max": 30, "step": 5, "default": 15 },
+    {
+      "type": "select",
+      "key": "tempo",
+      "label": "Tempo",
+      "options": [
+        { "value": "gemuetlich", "label": "Gemütlich" },
+        { "value": "normal", "label": "Normal" },
+        { "value": "flott", "label": "Flott" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "key": "penalty",
+      "label": "Abzug fürs Reinfallen",
+      "options": [
+        { "value": "an", "label": "An – 25 Punkte weg (nie unter 0)" },
+        { "value": "aus", "label": "Aus" }
+      ],
+      "default": "an"
+    }
+  ]
+}

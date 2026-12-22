@@ -90,6 +90,8 @@ export async function registerStatic(
   };
 
   app.get("/tv", (_req, reply) => reply.redirect(TV_PATH, 301));
+  // Kurze Adresse zum Hosten im Browser (Laptop, Beamer-PC): play.example.org/host
+  app.get("/host", (_req, reply) => reply.redirect(TV_PATH, 302));
   app.get(WS_PATH, (_req, reply) =>
     reply.code(426).header("Upgrade", "websocket").type("text/plain; charset=utf-8").send("WebSocket-Upgrade erforderlich"),
   );

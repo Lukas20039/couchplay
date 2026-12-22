@@ -13,8 +13,9 @@ ganz ohne App-Installation am Handy. Vorbild: Netflix Games und Jackbox.
 
 ## So funktioniert's
 
-1. **TV-App starten.** Der Fernseher zeigt einen 6-stelligen Code und einen QR-Code.
-2. **Handy beitreten.** QR-Code scannen oder die Adresse öffnen und den Code eintippen,
+1. **TV-App starten** – oder ohne Fernseher `/host` im Browser öffnen. Der große Bildschirm zeigt einen
+   6-stelligen Code und einen QR-Code.
+2. **Handy beitreten.** QR-Code scannen (Kamera-App oder direkt in der PWA) oder den Code eintippen,
    Namen und Avatar wählen. Läuft im Browser auf iPhone und Android und lässt sich als PWA
    auf den Home-Bildschirm legen.
 3. **Spielen.** Wer zuerst beitritt, ist Host und wählt Spiel und Einstellungen –
@@ -52,6 +53,13 @@ oder −3. Rund 1 560 Fragen in 8 Kategorien, Wiederholungsschutz je Handy wie b
 |---|---|
 | ![Alles oder nichts am TV](docs/screenshots/tv-allesodernichts.png) | <img src="docs/screenshots/phone-allesodernichts.png" width="220" alt="Aussteigen oder weiter am Handy"> |
 
+### 🪤 Reingefallen! · 1–8 Spieler
+
+Schnelle Aufgaben mit Haken: „Drück einen Knopf, der weder Violett noch Grün ist“, „Drück nur, wenn das stimmt“,
+Fangfragen, Ampeln und Zahlenreihen. Alle lösen dieselbe Aufgabe gleichzeitig am Handy, und die Zeit wird immer
+knapper. Wer genau liest und flott ist, bekommt bis zu 150 Punkte, wer hudelt, sitzt in der Falle und verliert 25.
+15 Aufgabentypen und 214 Fangfragen, am Ende gibt es Titel wie „Fallen-Stammgast“.
+
 ### 💬 Wie gut kennst du mich? · 2–8 Spieler
 
 Das Kennenlernspiel: Reihum ist eine Person dran und beantwortet am Handy ehrlich eine Frage über sich –
@@ -76,6 +84,21 @@ für jeden Treffer. 800 Begriffe in 8 Kategorien und drei Schwierigkeitsstufen.
 |---|---|
 | ![Zeichnen & Raten am TV](docs/screenshots/tv-zeichnen.png) | <img src="docs/screenshots/phone-zeichnen.png" width="220" alt="Zeichnen am Handy"> |
 
+### ✉️ Kritzelpost · 3–8 Spieler
+
+Stille Post mit Stift: Alle schreiben einen Satz und reichen den Brief weiter. Wer ihn bekommt, zeichnet den
+Satz, die nächste Person beschreibt nur die Zeichnung – und so weiter. Am Schluss stellt der Fernseher jeden
+Brief Station für Station zu, und alle vergeben am Handy einen Stempel für den besten Beitrag. Wer die meisten
+Stempel sammelt, gewinnt. Wem nichts einfällt, dem hilft das Postamt mit einer Idee.
+
+### 🎭 Ausdruckssache · 3–8 Spieler
+
+Eine Person steht auf der Bühne und bringt den anderen in 60 Sekunden möglichst viele Begriffe bei: **erklären**,
+ohne drei verbotene Wörter zu sagen, am Handy **zeichnen** oder stumm **vorspielen**. Je schwerer die gewählte Stufe,
+desto mehr Punkte. Ab vier Personen spielen zwei Teams gegeneinander, und ein Aufpasser der Gegenseite meldet
+verbotene Wörter; sonst spielt jeder gegen jeden. Im Finale zählt alles doppelt, wer hinten liegt, bekommt mehr Zeit.
+Fast 1 170 Begriffe in 12 Kategorien, von der Almhütte bis zum Zwiebelturm.
+
 ### 🎯 Schätzen! · 1–8 Spieler
 
 Schätzfragen mit Zahlenantwort – „Wie tief ist der Baikalsee?“, „In welchem Jahr begann der Erste
@@ -87,6 +110,13 @@ Allgemeinwissen-Quiz.
 | Auflösung am TV | Handy |
 |---|---|
 | ![Schätzen am TV](docs/screenshots/tv-schaetzen.png) | <img src="docs/screenshots/phone-schaetzen.png" width="220" alt="Ziffernfeld am Handy"> |
+
+### ↕️ Drüber oder drunter · 1–8 Spieler
+
+Ein Wert ist bekannt, der nächste verdeckt: Liegt er drüber oder drunter? Alle tippen gleichzeitig am Handy, dann
+fährt am TV der Lift hinauf oder hinunter, und der neue Wert wird zum nächsten Vergleich. Treffer in Folge bringen
+Bonuspunkte, einmal pro Runde darf man verdoppeln. 49 Themen mit rund 810 Werten in 8 Kategorien – von Bergen und
+Seen in Österreich bis zu Filmen und Kalorien.
 
 ### 📊 Sortiert! · 1–8 Spieler
 
@@ -136,6 +166,14 @@ streicht die Mehrheit per Daumen runter. Einzigartig 10 Punkte, doppelt 5, als E
 | Prüfung am TV | Handy |
 |---|---|
 | ![Stadt, Land, Fluss am TV](docs/screenshots/tv-stadtland.png) | <img src="docs/screenshots/phone-stadtland.png" width="220" alt="Antworten tippen am Handy"> |
+
+### 🪑 Einer bleibt übrig · 2–8 Spieler
+
+Reihum aufzählen, bis nur noch ein Sessel besetzt ist: Hauptstädte, Mehlspeisen, Wiener Bezirke, Hunderassen …
+Wer dran ist, tippt am Handy einen Eintrag, der noch nicht gefallen ist. Falsches und Doppeltes kostet nur Zeit,
+aber wer sie ablaufen lässt oder aufgibt, verliert ein Leben. Einmal pro Spiel gibt der Joker den Zug an jemand
+anderen weiter. Tippfehler werden verziehen, und nach jeder Runde zeigt der TV, was noch möglich gewesen wäre.
+95 Kategorien in 9 Themen.
 
 ### 🕵️ Wer ist der Spion? · 3–8 Spieler
 
@@ -263,6 +301,12 @@ Beispiele für Caddy, Traefik und nginx, alle Umgebungsvariablen und die Sicherh
 stehen in [`docs/deploy.md`](docs/deploy.md). Fürs Heimnetz ohne Domain reicht auch
 `http://<IP-des-Servers>:8080`.
 
+### Ohne Fernseher: im Browser hosten
+
+`https://<deine-Adresse>/host` am Laptop oder PC öffnen (oder auf der Startseite **Spiel auf diesem Bildschirm hosten** wählen) – derselbe
+Bildschirm wie am Fernseher, mit Maus oder Tastatur bedienbar und mit Vollbild-Knopf. Es braucht nichts Zusätzliches,
+der Container liefert die Seite mit aus. Per HDMI oder Bildschirmübertragung kommt sie auch auf jeden anderen Schirm.
+
 ### Android TV
 
 Die signierte APK hängt an jedem [Release](https://github.com/Lukas20039/couchplay/releases).
@@ -284,7 +328,8 @@ müssen einmal von Hand aktualisiert werden.)
 
 ### Handys
 
-Nichts installieren: QR-Code am TV scannen. Optional über *Teilen → Zum Home-Bildschirm*
+Nichts installieren: QR-Code am TV scannen. Wer die PWA schon offen hat, tippt dort auf den Scan-Knopf; die
+Live-Kamera braucht HTTPS, sonst geht ein Foto vom Code. Optional über *Teilen → Zum Home-Bildschirm*
 (iOS) bzw. *App installieren* (Android) als App ablegen.
 
 ## Architektur
@@ -310,7 +355,7 @@ Nichts installieren: QR-Code am TV scannen. Optional über *Teilen → Zum Home-
 | [`tv-web/`](tv-web) | TV-Oberfläche (Preact), komplett per Fernbedienung bedienbar |
 | [`controller-pwa/`](controller-pwa) | Handy-Controller als PWA |
 | [`android-tv/`](android-tv) | Android-TV-App (Kotlin) |
-| [`games/quiz/`](games/quiz), [`games/allesodernichts/`](games/allesodernichts), [`games/kennstdu/`](games/kennstdu), [`games/zeichnen/`](games/zeichnen), [`games/schaetzen/`](games/schaetzen), [`games/sortiert/`](games/sortiert), [`games/flunkern/`](games/flunkern), [`games/wuerdeeher/`](games/wuerdeeher), [`games/stadtland/`](games/stadtland), [`games/spion/`](games/spion), [`games/tictactoe/`](games/tictactoe), [`games/wortgarten/`](games/wortgarten), [`games/schiffe/`](games/schiffe), [`games/viergewinnt/`](games/viergewinnt), [`games/blockblast/`](games/blockblast) | die Spiele |
+| [`games/quiz/`](games/quiz), [`games/allesodernichts/`](games/allesodernichts), [`games/kennstdu/`](games/kennstdu), [`games/zeichnen/`](games/zeichnen), [`games/schaetzen/`](games/schaetzen), [`games/sortiert/`](games/sortiert), [`games/flunkern/`](games/flunkern), [`games/wuerdeeher/`](games/wuerdeeher), [`games/stadtland/`](games/stadtland), [`games/spion/`](games/spion), [`games/tictactoe/`](games/tictactoe), [`games/wortgarten/`](games/wortgarten), [`games/schiffe/`](games/schiffe), [`games/viergewinnt/`](games/viergewinnt), [`games/kritzelpost/`](games/kritzelpost), [`games/drueberdrunter/`](games/drueberdrunter), [`games/ausdruckssache/`](games/ausdruckssache), [`games/reingefallen/`](games/reingefallen), [`games/einerbleibt/`](games/einerbleibt), [`games/blockblast/`](games/blockblast) | die Spiele |
 | [`packages/protocol/`](packages/protocol) | WebSocket-Protokoll (zod-Schemas) |
 | [`packages/game-sdk/`](packages/game-sdk) | Schnittstelle und Laufzeit für Spiele |
 | [`e2e/`](e2e) | End-to-End-Tests im Browser und im Android-TV-Emulator |

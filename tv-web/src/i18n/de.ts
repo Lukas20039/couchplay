@@ -11,6 +11,12 @@ export const de = {
     retryNow: "Erneut versuchen",
     settings: "Einstellungen",
   },
+  /** Leiste beim Hosten im Browser (Maus/Touch). */
+  browser: {
+    menu: "☰ Menü",
+    fullscreen: "⛶ Vollbild",
+    exitFullscreen: "Vollbild beenden",
+  },
   music: {
     /** Knopf in der Lobby, schaltet Aus → Leise → Mittel → Laut weiter. */
     button: "Musik: {level}",

@@ -18,4 +18,9 @@ export const TV_VIEWS: Record<string, ViewModuleLoader<TvViewFactory>> = {
   spion: () => import("@couchplay/game-spion/tv"),
   viergewinnt: () => import("@couchplay/game-viergewinnt/tv"),
   allesodernichts: () => import("@couchplay/game-allesodernichts/tv"),
+  kritzelpost: () => import("@couchplay/game-kritzelpost/tv"),
+  drueberdrunter: () => import("@couchplay/game-drueberdrunter/tv"),
+  ausdruckssache: () => import("@couchplay/game-ausdruckssache/tv"),
+  reingefallen: () => import("@couchplay/game-reingefallen/tv"),
+  einerbleibt: () => import("@couchplay/game-einerbleibt/tv"),
 };

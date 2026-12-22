@@ -1,0 +1,45 @@
+{
+  "id": "einerbleibt",
+  "name": "Einer bleibt übrig",
+  "description": "Reihum aufzählen, bis nur noch ein Sessel besetzt ist: Hauptstädte, Mehlspeisen, Wiener Bezirke … Wer nichts mehr weiß, verliert ein Leben. Mit Joker zum Weitergeben!",
+  "version": "0.1.0",
+  "minPlayers": 2,
+  "maxPlayers": 8,
+  "botSupport": false,
+  "accentColor": "#e84a8a",
+  "icon": "🪑",
+  "settings": [
+    {
+      "type": "multiselect",
+      "key": "groups",
+      "label": "Themen",
+      "options": [
+        { "value": "oesterreich", "label": "Österreich" },
+        { "value": "welt", "label": "Länder & Städte" },
+        { "value": "natur", "label": "Tiere & Natur" },
+        { "value": "wissen", "label": "Wissen & Technik" },
+        { "value": "essen", "label": "Essen & Trinken" },
+        { "value": "sport", "label": "Sport" },
+        { "value": "kultur", "label": "Musik & Kultur" },
+        { "value": "geschichte", "label": "Geschichte" },
+        { "value": "alltag", "label": "Alltag & Sprache" }
+      ],
+      "default": ["oesterreich", "welt", "natur", "wissen", "essen", "sport", "kultur", "geschichte", "alltag"],
+      "minSelected": 1
+    },
+    {
+      "type": "select",
+      "key": "level",
+      "label": "Schwierigkeit",
+      "options": [
+        { "value": "leicht", "label": "Leicht" },
+        { "value": "gemischt", "label": "Gemischt" },
+        { "value": "knifflig", "label": "Knifflig" }
+      ],
+      "default": "gemischt"
+    },
+    { "type": "number", "key": "rounds", "label": "Runden", "min": 2, "max": 8, "step": 1, "default": 4 },
+    { "type": "number", "key": "lives", "label": "Leben pro Runde", "min": 1, "max": 3, "step": 1, "default": 2 },
+    { "type": "number", "key": "turnSeconds", "label": "Sekunden pro Zug", "min": 10, "max": 30, "step": 5, "default": 20 }
+  ]
+}

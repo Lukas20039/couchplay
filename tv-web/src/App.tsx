@@ -7,6 +7,7 @@ import { tvNav } from "./nav/navigator.js";
 import type { TvClient } from "./net/client.js";
 import type { AppState, Store } from "./state/store.js";
 import { ReconnectBanner, Toast } from "./ui/common.js";
+import { BrowserBar } from "./ui/BrowserBar.js";
 import { ApiContext, type AppApi } from "./ui/context.js";
 import { GameStage } from "./ui/GameStage.js";
 import { EveningFinale } from "./ui/Evening.js";
@@ -101,6 +102,7 @@ export function App(props: { store: Store; client: TvClient }) {
     <ApiContext.Provider value={api}>
       {screen}
       {room && !fatal && <ReconnectBanner conn={state.conn} />}
+      <BrowserBar inGame={room?.phase === "game" && !fatal} />
       <Toast notice={state.notice} onDone={() => store.dispatch({ type: "dismissNotice" })} />
     </ApiContext.Provider>
   );

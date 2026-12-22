@@ -16,7 +16,7 @@ export const TV_CSS = /* css */ `
   position: relative;
   box-sizing: border-box;
   width: 100%;
-  height: 100vh;
+  height: 100%;
   overflow: hidden;
   display: flex;
   flex-direction: column;

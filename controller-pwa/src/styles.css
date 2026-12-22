@@ -343,6 +343,79 @@ button {
   color: var(--muted);
 }
 
+.join__scan {
+  margin-top: 16px;
+}
+.join__host {
+  margin-top: 4px;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* ---------------------------------------------------------------- QR-Scanner */
+.scan {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: calc(env(safe-area-inset-top, 0px) + 20px) calc(var(--sar) + 20px) calc(var(--sab) + 20px) calc(var(--sal) + 20px);
+  background: var(--bg);
+}
+.scan__title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+.scan__view {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #000;
+}
+.scan__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.scan__frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(64vw, 280px);
+  height: min(64vw, 280px);
+  transform: translate(-50%, -50%);
+  border: 4px solid var(--me);
+  border-radius: 24px;
+  box-shadow: 0 0 0 100vmax rgba(8, 7, 14, 0.45);
+}
+.scan__problem {
+  margin: auto 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.scan__hint {
+  margin: 0;
+  min-height: 2.8em;
+  color: var(--muted);
+  font-weight: 600;
+  text-align: center;
+}
+.scan__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.scan__photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 /* ---------------------------------------------------------------- Join: Profil */
 .profile {
   display: flex;

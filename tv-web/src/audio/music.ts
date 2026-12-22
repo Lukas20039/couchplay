@@ -26,6 +26,16 @@ export const TRACKS: Record<string, Track> = {
   stadtland: { file: "stadtland.mp3", overlap: 0.8 },
   spion: { file: "spion.mp3", overlap: 0.8 },
   viergewinnt: { file: "viergewinnt.mp3", overlap: 0.8 },
+  // Teilt sich das Stück mit dem verwandten Zeichenspiel.
+  kritzelpost: { file: "zeichnen.mp3", overlap: 0.8 },
+  // Teilt sich das Stück mit dem anderen Zahlenspiel.
+  drueberdrunter: { file: "schaetzen.mp3", overlap: 0.8 },
+  // Teilt sich das Stück mit dem anderen Gruppenspiel.
+  ausdruckssache: { file: "wuerdeeher.mp3", overlap: 0.8 },
+  // Teilt sich das Stück mit dem anderen Tempospiel.
+  reingefallen: { file: "sortiert.mp3", overlap: 0.8 },
+  // Teilt sich das Stück mit dem anderen Aufzählspiel.
+  einerbleibt: { file: "stadtland.mp3", overlap: 0.8 },
   allesodernichts: { file: "allesodernichts.mp3", overlap: 0.8 },
 };
 
