@@ -6,7 +6,7 @@ Für CouchPlay auf −16 LUFS normalisiert und als MP3 (96 kbit/s) neu kodiert; 
 | Datei | Verwendet für | Titel | Urheber | Quelle |
 |---|---|---|---|---|
 | `lobby.mp3` | Lobby | 8bit Bossa | Joth | https://opengameart.org/content/bossa-nova |
-| `quiz.mp3` | Quiz | Tower Defense Theme | DST | https://opengameart.org/content/tower-defense-theme |
+| `quiz.mp3` | Quiz, Das letzte Prozent | Tower Defense Theme | DST | https://opengameart.org/content/tower-defense-theme |
 | `tictactoe.mp3` | TicTacToe | Chiptune Adventures – Stage 1 | Juhani Junkala (SubspaceAudio) | https://opengameart.org/content/4-chiptunes-adventure |
 | `wortgarten.mp3` | Wortgarten | Town Theme RPG | cynicmusic | https://opengameart.org/content/town-theme-rpg |
 | `schiffe.mp3` | Schiffe versenken | Battle Theme A | cynicmusic | https://opengameart.org/content/battle-theme-a |

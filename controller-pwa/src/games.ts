@@ -23,5 +23,6 @@ export const CONTROLLER_VIEWS: Record<string, ViewModuleLoader<ControllerViewFac
   zweifelmuenze: () => import("@couchplay/game-zweifelmuenze/controller"),
   ausdruckssache: () => import("@couchplay/game-ausdruckssache/controller"),
   reingefallen: () => import("@couchplay/game-reingefallen/controller"),
+  letztesprozent: () => import("@couchplay/game-letztesprozent/controller"),
   einerbleibt: () => import("@couchplay/game-einerbleibt/controller"),
 };

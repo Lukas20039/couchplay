@@ -31,6 +31,7 @@ freien Port (`E2E_PORT` überschreibt), `PUBLIC_URL=http://127.0.0.1:<port>`, `N
 | `ausdruckssache.spec.ts` | ganze Partie zu dritt mit allen drei Arten; Teams zu viert mit Aufpasser |
 | `einerbleibt.spec.ts` | zwei Runden zu zweit: falsche Antwort, Aufgeben, Joker, Endstand |
 | `reingefallen.spec.ts` | zehn Aufgaben zu zweit, Auflösung auf TV und Handy stimmt überein |
+| `letztesprozent.spec.ts` | kurze Leiter zu zweit bis zum Endstand, Joker nur wo erlaubt |
 | `quiz.spec.ts` | 8 Handys (Chromium + WebKit) komplett, 9. Handy abgewiesen; Solo-Quiz auf dem iPhone (Einstellungen per D-Pad) |
 | `tictactoe.spec.ts` | gegen Computer (leicht), 2 Spieler mit Revanche/Serienstand, 3 Spieler → Auswahl + Zuschauer |
 | `robustness.spec.ts` | Offline/Online + Reload im Quiz (Rejoin), TV-Reload (`room.resume`), Host-Wechsel |

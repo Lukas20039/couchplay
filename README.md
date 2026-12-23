@@ -64,6 +64,18 @@ knapper. Wer genau liest und flott ist, bekommt bis zu 150 Punkte, wer hudelt, s
 |---|---|
 | ![Reingefallen! am TV](docs/screenshots/tv-reingefallen.png) | <img src="docs/screenshots/phone-reingefallen.png" width="220" alt="Farbe drücken am Handy"> |
 
+### 💡 Das letzte Prozent · 1–8 Spieler
+
+Das 1-%-Logikquiz: Die Rätsel beginnen kinderleicht („schaffen 90 von 100“) und werden immer schwerer, bis zu dem
+einen, das nur einer von 100 schafft. Je schwerer, desto mehr Punkte. Falsch kostet ein Leben und füllt den Topf, ohne
+Leben spielt man für halbe Punkte weiter. Ab 50 % darf jeder einmal den Joker ziehen. Wer mit Leben das letzte
+Prozent löst, räumt den Topf ab. 152 Rätsel mit Erklärung zu jeder Lösung, in drei Längen; die Prozentwerte sind
+geschätzt. Schon gestellte Rätsel merkt sich jedes Handy.
+
+| Rätsel am TV | Handy |
+|---|---|
+| ![Das letzte Prozent am TV](docs/screenshots/tv-letztesprozent.png) | <img src="docs/screenshots/phone-letztesprozent.png" width="220" alt="Rätsel lösen am Handy"> |
+
 ### 💬 Wie gut kennst du mich? · 2–8 Spieler
 
 Das Kennenlernspiel: Reihum ist eine Person dran und beantwortet am Handy ehrlich eine Frage über sich –
@@ -387,7 +399,7 @@ Live-Kamera braucht HTTPS, sonst geht ein Foto vom Code. Optional über *Teilen 
 | [`tv-web/`](tv-web) | TV-Oberfläche (Preact), komplett per Fernbedienung bedienbar |
 | [`controller-pwa/`](controller-pwa) | Handy-Controller als PWA |
 | [`android-tv/`](android-tv) | Android-TV-App (Kotlin) |
-| [`games/quiz/`](games/quiz), [`games/allesodernichts/`](games/allesodernichts), [`games/kennstdu/`](games/kennstdu), [`games/zeichnen/`](games/zeichnen), [`games/schaetzen/`](games/schaetzen), [`games/sortiert/`](games/sortiert), [`games/flunkern/`](games/flunkern), [`games/zweifelmuenze/`](games/zweifelmuenze), [`games/wuerdeeher/`](games/wuerdeeher), [`games/stadtland/`](games/stadtland), [`games/spion/`](games/spion), [`games/tictactoe/`](games/tictactoe), [`games/wortgarten/`](games/wortgarten), [`games/schiffe/`](games/schiffe), [`games/viergewinnt/`](games/viergewinnt), [`games/kritzelpost/`](games/kritzelpost), [`games/drueberdrunter/`](games/drueberdrunter), [`games/ausdruckssache/`](games/ausdruckssache), [`games/reingefallen/`](games/reingefallen), [`games/einerbleibt/`](games/einerbleibt), [`games/blockblast/`](games/blockblast) | die Spiele |
+| [`games/quiz/`](games/quiz), [`games/allesodernichts/`](games/allesodernichts), [`games/kennstdu/`](games/kennstdu), [`games/zeichnen/`](games/zeichnen), [`games/schaetzen/`](games/schaetzen), [`games/sortiert/`](games/sortiert), [`games/flunkern/`](games/flunkern), [`games/zweifelmuenze/`](games/zweifelmuenze), [`games/wuerdeeher/`](games/wuerdeeher), [`games/stadtland/`](games/stadtland), [`games/spion/`](games/spion), [`games/tictactoe/`](games/tictactoe), [`games/wortgarten/`](games/wortgarten), [`games/schiffe/`](games/schiffe), [`games/viergewinnt/`](games/viergewinnt), [`games/kritzelpost/`](games/kritzelpost), [`games/drueberdrunter/`](games/drueberdrunter), [`games/ausdruckssache/`](games/ausdruckssache), [`games/reingefallen/`](games/reingefallen), [`games/letztesprozent/`](games/letztesprozent), [`games/einerbleibt/`](games/einerbleibt), [`games/blockblast/`](games/blockblast) | die Spiele |
 | [`packages/protocol/`](packages/protocol) | WebSocket-Protokoll (zod-Schemas) |
 | [`packages/game-sdk/`](packages/game-sdk) | Schnittstelle und Laufzeit für Spiele |
 | [`e2e/`](e2e) | End-to-End-Tests im Browser und im Android-TV-Emulator |

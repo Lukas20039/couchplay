@@ -1,0 +1,26 @@
+{
+  "id": "letztesprozent",
+  "name": "Das letzte Prozent",
+  "description": "Das 1-%-Logikquiz: Die Rätsel werden immer schwerer, bis zu dem einen, das nur 1 von 100 schafft. Wissen brauchst du kaum, nur einen klaren Kopf.",
+  "version": "0.1.0",
+  "minPlayers": 1,
+  "maxPlayers": 8,
+  "botSupport": false,
+  "accentColor": "#4de1ff",
+  "icon": "💡",
+  "settings": [
+    {
+      "type": "select",
+      "key": "ladder",
+      "label": "Länge",
+      "options": [
+        { "value": "short", "label": "Kurz (8 Rätsel)" },
+        { "value": "normal", "label": "Normal (11 Rätsel)" },
+        { "value": "long", "label": "Lang (15 Rätsel)" }
+      ],
+      "default": "normal"
+    },
+    { "type": "number", "key": "lives", "label": "Leben", "min": 1, "max": 3, "step": 1, "default": 2 },
+    { "type": "number", "key": "seconds", "label": "Zeit pro Rätsel (Sekunden)", "min": 20, "max": 90, "step": 5, "default": 40 }
+  ]
+}
