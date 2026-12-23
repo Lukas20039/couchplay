@@ -60,6 +60,10 @@ Fangfragen, Ampeln und Zahlenreihen. Alle lösen dieselbe Aufgabe gleichzeitig a
 knapper. Wer genau liest und flott ist, bekommt bis zu 150 Punkte, wer hudelt, sitzt in der Falle und verliert 25.
 15 Aufgabentypen und 214 Fangfragen, am Ende gibt es Titel wie „Fallen-Stammgast“.
 
+| Aufgabe am TV | Handy |
+|---|---|
+| ![Reingefallen! am TV](docs/screenshots/tv-reingefallen.png) | <img src="docs/screenshots/phone-reingefallen.png" width="220" alt="Farbe drücken am Handy"> |
+
 ### 💬 Wie gut kennst du mich? · 2–8 Spieler
 
 Das Kennenlernspiel: Reihum ist eine Person dran und beantwortet am Handy ehrlich eine Frage über sich –
@@ -91,6 +95,10 @@ Satz, die nächste Person beschreibt nur die Zeichnung – und so weiter. Am Sch
 Brief Station für Station zu, und alle vergeben am Handy einen Stempel für den besten Beitrag. Wer die meisten
 Stempel sammelt, gewinnt. Wem nichts einfällt, dem hilft das Postamt mit einer Idee.
 
+| Zustellung am TV | Handy |
+|---|---|
+| ![Kritzelpost am TV](docs/screenshots/tv-kritzelpost.png) | <img src="docs/screenshots/phone-kritzelpost.png" width="220" alt="Satz zeichnen am Handy"> |
+
 ### 🎭 Ausdruckssache · 3–8 Spieler
 
 Eine Person steht auf der Bühne und bringt den anderen in 60 Sekunden möglichst viele Begriffe bei: **erklären**,
@@ -98,6 +106,10 @@ ohne drei verbotene Wörter zu sagen, am Handy **zeichnen** oder stumm **vorspie
 desto mehr Punkte. Ab vier Personen spielen zwei Teams gegeneinander, und ein Aufpasser der Gegenseite meldet
 verbotene Wörter; sonst spielt jeder gegen jeden. Im Finale zählt alles doppelt, wer hinten liegt, bekommt mehr Zeit.
 Fast 1 170 Begriffe in 12 Kategorien, von der Almhütte bis zum Zwiebelturm.
+
+| Zeichnen am TV | Handy |
+|---|---|
+| ![Ausdruckssache am TV](docs/screenshots/tv-ausdruckssache.png) | <img src="docs/screenshots/phone-ausdruckssache.png" width="220" alt="Begriff erklären am Handy"> |
 
 ### 🎯 Schätzen! · 1–8 Spieler
 
@@ -117,6 +129,10 @@ Ein Wert ist bekannt, der nächste verdeckt: Liegt er drüber oder drunter? Alle
 fährt am TV der Lift hinauf oder hinunter, und der neue Wert wird zum nächsten Vergleich. Treffer in Folge bringen
 Bonuspunkte, einmal pro Runde darf man verdoppeln. 49 Themen mit rund 810 Werten in 8 Kategorien – von Bergen und
 Seen in Österreich bis zu Filmen und Kalorien.
+
+| Vergleich am TV | Handy |
+|---|---|
+| ![Drüber oder drunter am TV](docs/screenshots/tv-drueberdrunter.png) | <img src="docs/screenshots/phone-drueberdrunter.png" width="220" alt="Drüber oder drunter tippen am Handy"> |
 
 ### 📊 Sortiert! · 1–8 Spieler
 
@@ -152,6 +168,10 @@ Antwort falsch, gibt es eine dazu, sonst gehört die Münze der verdeckten Perso
 durchkommt, kassiert fürs Bluffen. Am Ende gewinnt, wer die meisten Münzen hat. 240 Fragen in 8 Kategorien,
 kleine Tippfehler zählen nicht.
 
+| Verdeckte Antwort am TV | Handy |
+|---|---|
+| ![Zweifelmünze am TV](docs/screenshots/tv-zweifelmuenze.png) | <img src="docs/screenshots/phone-zweifelmuenze.png" width="220" alt="Glauben oder zweifeln am Handy"> |
+
 ### 🙋 Wer würde eher …? · 3–8 Spieler
 
 Der lockere Einstieg in den Abend: „Wer würde eher eine Nacht im Baumarkt verbringen?“ Alle stimmen am
@@ -182,6 +202,10 @@ Wer dran ist, tippt am Handy einen Eintrag, der noch nicht gefallen ist. Falsche
 aber wer sie ablaufen lässt oder aufgibt, verliert ein Leben. Einmal pro Spiel gibt der Joker den Zug an jemand
 anderen weiter. Tippfehler werden verziehen, und nach jeder Runde zeigt der TV, was noch möglich gewesen wäre.
 95 Kategorien in 9 Themen.
+
+| TV | Handy |
+|---|---|
+| ![Einer bleibt übrig am TV](docs/screenshots/tv-einerbleibt.png) | <img src="docs/screenshots/phone-einerbleibt.png" width="220" alt="Eintrag tippen am Handy"> |
 
 ### 🕵️ Wer ist der Spion? · 3–8 Spieler
 
