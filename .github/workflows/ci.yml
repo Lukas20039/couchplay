@@ -46,10 +46,15 @@ jobs:
         run: npm run build
 
   e2e:
-    name: Browser-E2E (Playwright)
+    name: Browser-E2E (Playwright) ${{ matrix.shard }}/3
     needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # Alle Spiele nacheinander dauern über 30 Minuten, daher auf drei Jobs verteilt.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -68,7 +73,7 @@ jobs:
 
       - name: E2E-Tests
         # HTML-Report zusätzlich zum Konsolen-Reporter erzeugen (e2e/playwright-report).
-        run: npm run test:e2e -- --reporter=list,html
+        run: npm run test:e2e -w @couchplay/e2e -- --reporter=list,html --shard=${{ matrix.shard }}/3
         env:
           CI: "true"
           PLAYWRIGHT_HTML_OPEN: never
@@ -77,7 +82,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.shard }}
           path: |
             e2e/playwright-report/
             e2e/test-results/

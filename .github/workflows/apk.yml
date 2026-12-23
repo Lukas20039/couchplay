@@ -115,7 +115,15 @@ jobs:
             "-Pcouchplay.versionCode=${VERSION_CODE}")
           # Ohne Repository-Variable gilt der Default aus dem Gradle-Projekt.
           if [ -n "${COUCHPLAY_SERVER_URL}" ]; then args+=("-Pcouchplay.serverUrl=${COUCHPLAY_SERVER_URL}"); fi
-          ./gradlew "${args[@]}"
+          # Maven Central weist GitHub-Runner zeitweise ab (HTTP 429): nur bei Download-Fehlern erneut versuchen.
+          # Bereits geladene Pakete bleiben im Gradle-Cache.
+          log="$RUNNER_TEMP/gradle.log"
+          for attempt in 1 2 3 4; do
+            if ./gradlew "${args[@]}" 2>&1 | tee "$log"; then exit 0; fi
+            if [ "$attempt" = 4 ] || ! grep -qE "Could not (GET|HEAD|resolve|download)|status code (429|5[0-9][0-9])" "$log"; then exit 1; fi
+            echo "::warning::Download-Fehler beim APK-Build (Versuch $attempt), neuer Versuch in $((attempt * 60)) s."
+            sleep $((attempt * 60))
+          done
 
       - name: APK umbenennen
         id: apk
