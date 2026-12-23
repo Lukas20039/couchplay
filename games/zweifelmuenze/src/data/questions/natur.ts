@@ -1,0 +1,33 @@
+// Kategorie Tiere & Natur. Format siehe ../schema.ts; neue Fragen nur anhängen.
+export const NATUR = `
+Welches ist das größte Tier der Welt? = Blauwal
+Welches Landtier ist das schnellste der Welt? = Gepard ! Leopard
+Wie viele Beine hat eine Spinne? = 8
+Wie nennt man ein weibliches Pferd? = Stute
+Wie heißt das männliche Schwein? = Eber
+Welcher Vogel legt die größten Eier? = Strauß | Vogel Strauß | Afrikanischer Strauß
+Welches Säugetier kann aktiv fliegen? = Fledermaus | Fledermäuse | Flughund
+Wie viele Herzen hat ein Oktopus? = 3
+Wovon ernährt sich der Koala fast ausschließlich? = Eukalyptus | Eukalyptusblätter | Eukalyptusblättern
+Wie heißt das Junge vom Reh? = Kitz | Rehkitz
+Welches schwarz-weiße Tier frisst fast nur Bambus? = Panda | Großer Panda | Pandabär | Riesenpanda
+Welcher Baum hat eine auffällig weiße Rinde? = Birke | Weißbirke
+Aus welchem Tier wird ein Schmetterling? = Raupe
+Welches ist das größte Landtier? = Elefant | Afrikanischer Elefant
+Welches Säugetier hat einen Schnabel und legt Eier? = Schnabeltier
+Welcher Zugvogel bringt der Sage nach die Kinder? = Storch | Weißstorch
+Wie nennt man die Behausung eines Bibers? = Burg | Biberburg
+Wie heißt der größte Hai der Welt? = Walhai
+Welches Tier kann seine Hautfarbe wechseln und die Augen getrennt bewegen? = Chamäleon
+Welches Gas nehmen Pflanzen bei der Fotosynthese auf? = Kohlendioxid | CO2 | Kohlenstoffdioxid ! Kohlenmonoxid
+Welcher heimische Nadelbaum verliert im Winter seine Nadeln? = Lärche
+Wie heißt ein Wolfsverband? = Rudel | Wolfsrudel
+Welches Tier ist mit bis zu 6 Metern das höchste der Welt? = Giraffe
+Aus welchem Stoff bestehen Fingernägel und das Horn vom Nashorn? = Keratin | Hornstoff
+Welches Insekt stellt Honig her? = Biene | Honigbiene | Bienen
+Welches Nagetier baut Staudämme? = Biber
+Welches Tier schläft im Winter und heißt in Österreich auch „Mankei“? = Murmeltier
+Wie nennt man Tiere, die nur Pflanzen fressen? = Pflanzenfresser | Herbivoren | Vegetarier
+Welche Alpenblume ist auf der österreichischen 2-Cent-Münze zu sehen? = Edelweiß
+Welcher Vogel ist im Sturzflug das schnellste Tier der Welt? = Wanderfalke | Falke
+`;

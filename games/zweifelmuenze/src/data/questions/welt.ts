@@ -1,0 +1,33 @@
+// Kategorie Länder & Städte. Format siehe ../schema.ts; neue Fragen nur anhängen.
+export const WELT = `
+Wie heißt die Hauptstadt von Australien? = Canberra
+Wie heißt die Hauptstadt von Kanada? = Ottawa
+Wie heißt die Hauptstadt der Türkei? = Ankara
+Wie heißt die Hauptstadt von Slowenien? = Ljubljana | Laibach
+Wie heißt die Hauptstadt der Slowakei? = Bratislava | Pressburg
+Wie heißt die Hauptstadt von Marokko? = Rabat
+In welcher Stadt sitzt die Regierung der Schweiz? = Bern
+In welchem Land liegt die Stadt Marrakesch? = Marokko ! Monaco
+Welcher Fluss fließt durch London? = Themse | Thames
+Welcher Fluss fließt durch Rom? = Tiber
+Wie heißt die größte Insel der Welt? = Grönland
+Welcher Staat hat eine Flagge, die weder rechteckig noch quadratisch ist? = Nepal
+In welchem Land steht die Tempelanlage Angkor Wat? = Kambodscha | Cambodia
+Wie heißt die Hauptstadt von Island? = Reykjavik
+Welche Stadt liegt auf zwei Kontinenten, Europa und Asien, am Bosporus? = Istanbul | Konstantinopel
+Welches Land ist nach Fläche das größte der Welt? = Russland | Russische Föderation
+Welches ist der kleinste Staat der Welt? = Vatikanstadt | Vatikan | Der Vatikan
+Zu welchem Staat gehört die Insel Kreta? = Griechenland
+Zu welchem Staat gehört Sardinien? = Italien
+In welcher Stadt steht die Sagrada Família? = Barcelona
+Wie heißt die Hauptstadt von Neuseeland? = Wellington
+In welchem Land liegt Timbuktu? = Mali ! Malawi
+Wie heißt der höchste Berg Afrikas? = Kilimandscharo | Kilimanjaro | Kibo
+Welche Währung hat Japan? = Yen
+Wie heißt die Hauptstadt von Portugal? = Lissabon | Lisboa
+Welches Land hat ein Ahornblatt auf der Flagge? = Kanada | Canada
+In welchem Land liegt der Vulkan Fuji? = Japan
+Auf welchem Kontinent liegt die Wüste Gobi? = Asien
+Wie heißt die Hauptstadt von Argentinien? = Buenos Aires
+Welcher kleine Staat liegt zwischen Österreich und der Schweiz? = Liechtenstein | Lichtenstein
+`;

@@ -1,0 +1,33 @@
+// Kategorie Geschichte. Format siehe ../schema.ts; neue Fragen nur anhängen.
+export const GESCHICHTE = `
+In welchem Jahr fiel die Berliner Mauer? = 1989
+Wie hieß der erste Mensch auf dem Mond? = Neil Armstrong | Armstrong
+Wer war der erste Mensch im Weltall? = Juri Gagarin | Gagarin | Yuri Gagarin
+In welchem Jahr sank die Titanic? = 1912
+Welche Kaiserin war die Mutter von Marie Antoinette? = Maria Theresia
+In welcher Stadt wurde 1914 Erzherzog Franz Ferdinand erschossen? = Sarajevo
+Welcher römische Feldherr wurde an den Iden des März ermordet? = Julius Cäsar | Cäsar | Gaius Julius Cäsar | Caesar
+Wie heißt die antike Stadt, die 79 nach Christus vom Vesuv verschüttet wurde und mit P beginnt? = Pompeji | Pompeii
+Wer erreichte 1492 mit drei Schiffen Amerika? = Christoph Kolumbus | Kolumbus | Columbus | Christopher Columbus
+Auf welcher Insel starb Napoleon in der Verbannung? = St. Helena | Sankt Helena | Helena ! Elba
+Welches Volk baute Machu Picchu? = Inka | Die Inkas | Inkas ! Maya
+Wie hießen die Herrscher im alten Ägypten? = Pharaonen | Pharao | Pharaos
+In welchem Jahr endete der Zweite Weltkrieg? = 1945
+In welchem Jahr begann der Erste Weltkrieg? = 1914
+Welcher US-Präsident wurde 1963 in Dallas erschossen? = John F. Kennedy | Kennedy | JFK | John Kennedy
+Wie hieß der erste Präsident der USA? = George Washington | Washington
+Worin versteckten sich die Griechen der Sage nach, um nach Troja zu kommen? = Trojanisches Pferd | Pferd | Holzpferd | Holzernes Pferd
+Wer erfand in Europa um 1450 den Buchdruck mit beweglichen Lettern? = Johannes Gutenberg | Gutenberg
+Wie lautet der Spitzname der österreichischen Kaiserin Elisabeth? = Sisi | Sissi
+Wie viele Jahre dauerte der Dreißigjährige Krieg? = 30
+Welche Krankheit wurde im Mittelalter „Schwarzer Tod“ genannt? = Pest | Die Pest | Beulenpest
+Welcher südafrikanische Freiheitskämpfer wurde 1994 Präsident? = Nelson Mandela | Mandela
+Welcher Kaiser regierte Österreich von 1848 bis 1916? = Franz Joseph I. | Franz Joseph | Kaiser Franz Joseph | Franz Josef | Kaiser Franz Josef ! Franz Ferdinand
+Welches Gebäude in Paris wurde am 14. Juli 1789 gestürmt? = Bastille | Die Bastille
+Welche ägyptische Königin war mit Cäsar und Marcus Antonius verbunden? = Kleopatra | Cleopatra
+Welches Volk aus dem Norden landete lange vor Kolumbus in Amerika? = Wikinger | Die Wikinger | Normannen
+In welchem Jahr wurden Euro-Scheine und -Münzen in Österreich eingeführt? = 2002
+Welche Währung hatte Österreich vor dem Euro? = Schilling | Österreichischer Schilling
+Wer führte Indien mit gewaltlosem Widerstand in Richtung Unabhängigkeit? = Mahatma Gandhi | Gandhi | Ghandi
+Wie heißt die Geisterstadt neben dem Kernkraftwerk Tschernobyl? = Prypjat | Pripjat | Pripyat | Prypiat
+`;

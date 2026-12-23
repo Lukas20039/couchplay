@@ -36,6 +36,7 @@ COPY games/viergewinnt/package.json games/viergewinnt/
 COPY games/allesodernichts/package.json games/allesodernichts/
 COPY games/kritzelpost/package.json games/kritzelpost/
 COPY games/drueberdrunter/package.json games/drueberdrunter/
+COPY games/zweifelmuenze/package.json games/zweifelmuenze/
 COPY games/ausdruckssache/package.json games/ausdruckssache/
 COPY games/reingefallen/package.json games/reingefallen/
 COPY games/einerbleibt/package.json games/einerbleibt/
@@ -80,6 +81,7 @@ COPY --from=build /app/games/viergewinnt/package.json games/viergewinnt/
 COPY --from=build /app/games/allesodernichts/package.json games/allesodernichts/
 COPY --from=build /app/games/kritzelpost/package.json games/kritzelpost/
 COPY --from=build /app/games/drueberdrunter/package.json games/drueberdrunter/
+COPY --from=build /app/games/zweifelmuenze/package.json games/zweifelmuenze/
 COPY --from=build /app/games/ausdruckssache/package.json games/ausdruckssache/
 COPY --from=build /app/games/reingefallen/package.json games/reingefallen/
 COPY --from=build /app/games/einerbleibt/package.json games/einerbleibt/

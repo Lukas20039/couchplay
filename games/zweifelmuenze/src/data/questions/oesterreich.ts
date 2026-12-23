@@ -1,0 +1,33 @@
+// Kategorie Österreich. Format siehe ../schema.ts; neue Fragen nur anhängen.
+export const OESTERREICH = `
+Wie heißt der höchste Berg Österreichs? = Großglockner | Glockner ! Kleinglockner
+Welches Bundesland hat die Hauptstadt Eisenstadt? = Burgenland
+Wie heißt die Hauptstadt von Vorarlberg? = Bregenz
+In welcher Stadt wurde Wolfgang Amadeus Mozart geboren? = Salzburg | Stadt Salzburg
+Welcher Fluss fließt durch Graz? = Mur
+Welcher Fluss fließt durch Innsbruck? = Inn
+Welches ist das flächenmäßig größte Bundesland Österreichs? = Niederösterreich | NÖ ! Oberösterreich
+Welcher große Steppensee liegt im Burgenland? = Neusiedler See | Neusiedlersee
+Wie heißt das Wahrzeichen von Graz auf dem Schlossberg? = Uhrturm | Grazer Uhrturm | Der Uhrturm
+In welchem Bundesland liegt der Wörthersee? = Kärnten
+Wie heißt der Vergnügungspark in Wien mit dem Riesenrad? = Prater | Wiener Prater | Wurstelprater
+Welche Pferderasse tritt in der Spanischen Hofreitschule auf? = Lipizzaner | Lippizaner
+In welcher Stadt findet jedes Jahr der „Jedermann“ auf dem Domplatz statt? = Salzburg
+Welche Stadt war 2003 Kulturhauptstadt Europas? = Graz
+In welchem Ort steht das Weiße Rössl aus der bekannten Operette? = St. Wolfgang | Sankt Wolfgang | St. Wolfgang im Salzkammergut | Wolfgangsee
+Welcher Fluss fließt durch Linz, Krems und Wien? = Donau
+Welches Tier ist auf dem Wappen Österreichs zu sehen? = Adler | Bundesadler
+Wer komponierte den Donauwalzer? = Johann Strauss (Sohn) | Johann Strauss | Strauss | Strauß Sohn | Johann Strauß Junior ! Richard Strauss
+Welcher Pass verbindet Tirol mit Südtirol und ist eine der wichtigsten Alpenrouten? = Brenner | Brennerpass
+Wie heißt die Hauptstadt von Kärnten? = Klagenfurt | Klagenfurt am Wörthersee
+Welche Stadt ist die zweitgrößte Österreichs? = Graz
+Was wurde in Hallstatt jahrtausendelang abgebaut? = Salz | Steinsalz
+Wie heißt die große Kirche mit dem „Steffl“ in Wien? = Stephansdom | Dom St. Stephan | St. Stephan | Stefansdom
+Wer malte den „Kuss“, der im Belvedere in Wien hängt? = Gustav Klimt | Klimt
+In welchem Bundesland liegt die Stadt Dornbirn? = Vorarlberg
+Welches Stift thront in der Wachau hoch über der Donau und ist leuchtend gelb? = Stift Melk | Melk
+In welchem Jahr trat Österreich der Europäischen Union bei? = 1995
+Welcher Fluss fließt durch die Stadt Salzburg? = Salzach
+Wie heißt der größte Nationalpark Österreichs? = Hohe Tauern | Nationalpark Hohe Tauern ! Niedere Tauern
+In welcher Stadt steht das Ars Electronica Center? = Linz
+`;

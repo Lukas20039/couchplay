@@ -36,6 +36,8 @@ export const TRACKS: Record<string, Track> = {
   reingefallen: { file: "sortiert.mp3", overlap: 0.8 },
   // Teilt sich das Stück mit dem anderen Aufzählspiel.
   einerbleibt: { file: "stadtland.mp3", overlap: 0.8 },
+  // Teilt sich das Stück mit dem anderen Bluff-Spiel.
+  zweifelmuenze: { file: "flunkern.mp3", overlap: 0.8 },
   allesodernichts: { file: "allesodernichts.mp3", overlap: 0.8 },
 };
 

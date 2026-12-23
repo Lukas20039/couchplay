@@ -1,0 +1,33 @@
+// Kategorie Essen & Trinken. Format siehe ../schema.ts; neue Fragen nur anhängen.
+export const ESSEN = `
+Woraus wird Marzipan außer Zucker hauptsächlich gemacht? = Mandeln | Mandel
+Aus welchem Land kommt der Feta? = Griechenland
+Welches Fleisch kommt ins echte Wiener Schnitzel? = Kalbfleisch | Kalb | Vom Kalb | Kalbsfleisch
+Welche Marmelade gehört in die Sachertorte? = Marillenmarmelade | Marille | Marillen | Aprikose | Marillenkonfitüre | Aprikosenmarmelade
+Welche Hülsenfrucht ist die Hauptzutat von Hummus? = Kichererbsen | Kichererbse
+Aus welcher Frucht wird Balsamico-Essig gemacht? = Weintrauben | Trauben | Traube | Weintraube
+Welches Gewürz ist nach Gewicht das teuerste der Welt? = Safran
+Aus welchem Gemüse wird Sauerkraut gemacht? = Weißkraut | Kraut | Weißkohl | Kohl
+Wie heißt die scharfe grüne Paste zum Sushi? = Wasabi
+Welches Gemüse steckt in klassischem Tsatsiki? = Gurke | Gurken | Salatgurke
+Aus welcher Frucht macht man Guacamole? = Avocado | Avocados
+Aus welchem Land kommt der Gouda? = Niederlande | Holland | Die Niederlande
+Aus welcher Milch wird echter Roquefort gemacht? = Schafmilch | Schaf | Schafsmilch
+Wie heißt im Wiener Kaffeehaus ein Mokka im Glas mit viel Schlagobers? = Einspänner
+Aus welchem Getreide wird Polenta gemacht? = Mais | Kukuruz
+Was ist die wichtigste Zutat von Tofu? = Soja | Sojabohnen | Sojabohne | Sojamilch
+Aus welchem Land stammt Paella? = Spanien
+Welche Nudelform heißt übersetzt „Schmetterlinge“? = Farfalle
+Welches Getränk bekommt man in Großbritannien klassisch um fünf Uhr? = Tee | Schwarztee
+Wie heißt das italienische Dessert mit Kaffee, Mascarpone und Biskotten? = Tiramisu
+Welcher Kuchen ist nach der oberösterreichischen Landeshauptstadt benannt? = Linzer Torte | Linzertorte
+Welche Frucht wird getrocknet zur Rosine? = Weintraube | Traube | Weintrauben | Trauben
+Aus welcher Frucht wird Powidl gemacht? = Zwetschke | Zwetschken | Zwetschge | Zwetschgen | Pflaume | Pflaumen
+Wie heißt die koreanische Beilage aus fermentiertem Chinakohl? = Kimchi
+Aus welchem Obst wird Cider gemacht? = Äpfel | Apfel
+Aus welchem Land kommt der Sekt-Verwandte Prosecco? = Italien
+Welches Gemüse macht Borschtsch rot? = Rote Rüben | Rote Rübe | Rote Bete | Rote Beete | Rüben | Rohnen
+Welcher Stoff in Chilis macht sie scharf? = Capsaicin | Kapsaizin
+Aus welcher Pflanze wird Tequila hergestellt? = Agave | Blaue Agave | Agaven
+Welche Nüsse stecken klassisch in Nutella? = Haselnüsse | Haselnuss
+`;

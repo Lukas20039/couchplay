@@ -1,0 +1,33 @@
+// Kategorie Film, Musik & Bücher. Format siehe ../schema.ts; neue Fragen nur anhängen.
+export const KULTUR = `
+Wer malte die Mona Lisa? = Leonardo da Vinci | Da Vinci | Leonardo
+Wie heißt die Eule von Harry Potter? = Hedwig
+Wer schrieb „Romeo und Julia“? = William Shakespeare | Shakespeare
+Wie heißt der Schneemann in „Die Eiskönigin“? = Olaf
+Welche Band sang „Bohemian Rhapsody“? = Queen
+Aus welchem Land kommt die Band ABBA? = Schweden ! Schweiz
+Wie viele Saiten hat eine normale Gitarre? = 6
+Wer sang „Rock Me Amadeus“? = Falco | Hans Hölzel
+Wie heißt der Löwe, der in „Der König der Löwen“ König wird? = Simba
+Wer komponierte „Die vier Jahreszeiten“? = Antonio Vivaldi | Vivaldi
+Welcher Komponist wurde im Alter fast völlig taub? = Ludwig van Beethoven | Beethoven
+Wie heißt der böse Zauberer bei Harry Potter, dessen Name nicht genannt wird? = Lord Voldemort | Voldemort | Tom Riddle | Tom Vorlost Riddle
+Wer schrieb „Der kleine Prinz“? = Antoine de Saint-Exupéry | Saint-Exupéry | Exupéry | de Saint-Exupéry | Saint Exupery
+Welcher Maler schnitt sich ein Ohr oder einen Teil davon ab? = Vincent van Gogh | van Gogh
+Wie heißt der gelbe Schwamm, der in einer Ananas wohnt? = SpongeBob | SpongeBob Schwammkopf | Sponge Bob
+Welcher Regisseur drehte „E.T.“ und „Jurassic Park“? = Steven Spielberg | Spielberg
+Wer spielte die Hauptrolle im ersten Teil von „Terminator“ als Killermaschine? = Arnold Schwarzenegger | Schwarzenegger | Arnie
+Wie heißt die Holzpuppe, deren Nase beim Lügen wächst? = Pinocchio
+Wer schrieb „Die Verwandlung“, in der ein Mann als Ungeziefer aufwacht? = Franz Kafka | Kafka
+In welcher Stadt spielt „Der dritte Mann“? = Wien
+Mit welchem Lied gewann Udo Jürgens 1966 den Song Contest? = Merci, Chérie | Merci Cherie
+Wer gewann 2014 für Österreich den Eurovision Song Contest? = Conchita Wurst | Conchita | Tom Neuwirth
+Wie heißt der Ring-Träger in „Der Herr der Ringe“, der den Ring zerstören soll? = Frodo Beutlin | Frodo
+Wie heißt der beste Freund von Asterix? = Obelix
+Welcher Detektiv wohnt in der Baker Street 221b? = Sherlock Holmes | Holmes | Sherlock
+Welches Instrument hat 88 Tasten? = Klavier | Piano | Flügel
+Von welcher Band stammt der Song „Yellow Submarine“? = The Beatles | Beatles | Die Beatles
+Wie heißt das Mädchen mit dem Affen „Herr Nilsson“? = Pippi Langstrumpf | Pippi | Pipi Langstrumpf
+Wer komponierte die „Zauberflöte“? = Wolfgang Amadeus Mozart | Mozart | Amadeus Mozart | Wolfgang Mozart
+Welcher Künstler malte „Der Schrei“? = Edvard Munch | Munch | Edward Munch
+`;

@@ -1,0 +1,33 @@
+// Kategorie Sport & Spiele. Format siehe ../schema.ts; neue Fragen nur anhängen.
+export const SPORT = `
+Wie viele Felder hat ein Schachbrett? = 64
+Wie viele Spieler einer Fußballmannschaft stehen zu Beginn am Feld? = 11
+Welche Schachfigur darf als einzige über andere springen? = Springer | Pferd | Rössl
+Wie viele Ringe hat das olympische Symbol? = 5
+In welcher Stadt fanden 1896 die ersten Olympischen Spiele der Neuzeit statt? = Athen
+In welcher Tiroler Stadt fanden 1964 und 1976 Olympische Winterspiele statt? = Innsbruck
+Wie heißt die berühmteste Abfahrt in Kitzbühel? = Streif | Die Streif
+Welcher österreichische Skifahrer hatte den Spitznamen „Herminator“? = Hermann Maier | Maier | Herminator
+Welcher österreichische Formel-1-Fahrer verunglückte 1976 am Nürburgring schwer? = Niki Lauda | Lauda | Nikki Lauda
+Wie viele Löcher hat ein voller Golfplatz normalerweise? = 18
+Welche Sportart wird in Wimbledon gespielt? = Tennis ! Tischtennis
+Wie lang ist ein Marathon auf ganze Kilometer gerundet? = 42 | 42 km | 42 Kilometer
+In welcher Sportart gibt es Körbe, Dunks und Dreier? = Basketball
+Wie viele Würfel braucht man für Kniffel, auch Yahtzee genannt? = 5
+Wie viele Augen hat ein normaler Würfel insgesamt? = 21
+Welche Farbe hat das Trikot des Gesamtführenden bei der Tour de France? = Gelb
+Welche Farbe hat beim Dart das Bull’s Eye ganz in der Mitte? = Rot
+Wie heißt der Installateur von Nintendo mit der roten Kappe? = Mario | Super Mario
+Wie heißt der grün gekleidete Bruder von Super Mario? = Luigi
+In welchem Spiel baut man eine Welt aus Würfeln und fürchtet Creeper? = Minecraft
+Wie viele Karten hat ein Pokerblatt ohne Joker? = 52
+Welcher Sprinter aus Jamaika hält den Weltrekord über 100 Meter? = Usain Bolt | Bolt
+Wie heißt der japanische Ringkampf der Schwergewichte? = Sumo | Sumoringen | Sumo-Ringen
+Wie nennt man beim Fußball einen Treffer ins eigene Tor? = Eigentor
+Gegen welches Land gewann Österreich 1978 in Córdoba mit 3:2? = Deutschland | BRD | Westdeutschland | Bundesrepublik Deutschland
+Wie heißt das Kartenspiel, bei dem man bei der letzten Karte den Namen des Spiels rufen muss? = Uno
+Welches Pokémon ist gelb und hat einen Blitzschwanz? = Pikachu
+Welcher Kampfsport stammt aus Korea und besteht vor allem aus Tritten? = Taekwondo | Tae Kwon Do
+Welcher Boxer nannte sich selbst „The Greatest“? = Muhammad Ali | Ali | Cassius Clay | Mohammed Ali
+Aus welchem Land kommt Rugby ursprünglich? = England | Großbritannien
+`;

@@ -27,6 +27,7 @@ freien Port (`E2E_PORT` überschreibt), `PUBLIC_URL=http://127.0.0.1:<port>`, `N
 | `browser-host.spec.ts` | Hosten im Browser (`/host`, nur Maus, mehrere Fensterformate); QR-Scan in der PWA mit simulierter Kamera und per Foto |
 | `kritzelpost.spec.ts` | komplettes Spiel zu dritt |
 | `drueberdrunter.spec.ts` | eine Runde zu zweit: genau eine Person hat recht, der nächste Wert bleibt geheim |
+| `zweifelmuenze.spec.ts` | drei Runden zu dritt: auswählen, bluffen, zweifeln; die verdeckte Antwort bleibt bis zum Aufdecken geheim |
 | `ausdruckssache.spec.ts` | ganze Partie zu dritt mit allen drei Arten; Teams zu viert mit Aufpasser |
 | `einerbleibt.spec.ts` | zwei Runden zu zweit: falsche Antwort, Aufgeben, Joker, Endstand |
 | `reingefallen.spec.ts` | zehn Aufgaben zu zweit, Auflösung auf TV und Handy stimmt überein |

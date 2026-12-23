@@ -144,6 +144,14 @@ doppelt. 240 geprüfte Fragen in 6 Kategorien.
 |---|---|
 | ![Flunkern am TV](docs/screenshots/tv-flunkern.png) | <img src="docs/screenshots/phone-flunkern.png" width="220" alt="Lüge schreiben am Handy"> |
 
+### 🪙 Zweifelmünze · 2–8 Spieler
+
+Alle tippen ihre Antwort auf dieselbe Frage, aber eine Antwort bleibt verdeckt: per Zufall, reihum, oder jemand
+sucht aus, wen es trifft. Weiß die Person es wirklich, oder blufft sie? Wer ihr nicht glaubt, setzt eine Münze: War die
+Antwort falsch, gibt es eine dazu, sonst gehört die Münze der verdeckten Person. Wer mit einer falschen Antwort
+durchkommt, kassiert fürs Bluffen. Am Ende gewinnt, wer die meisten Münzen hat. 240 Fragen in 8 Kategorien,
+kleine Tippfehler zählen nicht.
+
 ### 🙋 Wer würde eher …? · 3–8 Spieler
 
 Der lockere Einstieg in den Abend: „Wer würde eher eine Nacht im Baumarkt verbringen?“ Alle stimmen am
@@ -355,7 +363,7 @@ Live-Kamera braucht HTTPS, sonst geht ein Foto vom Code. Optional über *Teilen 
 | [`tv-web/`](tv-web) | TV-Oberfläche (Preact), komplett per Fernbedienung bedienbar |
 | [`controller-pwa/`](controller-pwa) | Handy-Controller als PWA |
 | [`android-tv/`](android-tv) | Android-TV-App (Kotlin) |
-| [`games/quiz/`](games/quiz), [`games/allesodernichts/`](games/allesodernichts), [`games/kennstdu/`](games/kennstdu), [`games/zeichnen/`](games/zeichnen), [`games/schaetzen/`](games/schaetzen), [`games/sortiert/`](games/sortiert), [`games/flunkern/`](games/flunkern), [`games/wuerdeeher/`](games/wuerdeeher), [`games/stadtland/`](games/stadtland), [`games/spion/`](games/spion), [`games/tictactoe/`](games/tictactoe), [`games/wortgarten/`](games/wortgarten), [`games/schiffe/`](games/schiffe), [`games/viergewinnt/`](games/viergewinnt), [`games/kritzelpost/`](games/kritzelpost), [`games/drueberdrunter/`](games/drueberdrunter), [`games/ausdruckssache/`](games/ausdruckssache), [`games/reingefallen/`](games/reingefallen), [`games/einerbleibt/`](games/einerbleibt), [`games/blockblast/`](games/blockblast) | die Spiele |
+| [`games/quiz/`](games/quiz), [`games/allesodernichts/`](games/allesodernichts), [`games/kennstdu/`](games/kennstdu), [`games/zeichnen/`](games/zeichnen), [`games/schaetzen/`](games/schaetzen), [`games/sortiert/`](games/sortiert), [`games/flunkern/`](games/flunkern), [`games/zweifelmuenze/`](games/zweifelmuenze), [`games/wuerdeeher/`](games/wuerdeeher), [`games/stadtland/`](games/stadtland), [`games/spion/`](games/spion), [`games/tictactoe/`](games/tictactoe), [`games/wortgarten/`](games/wortgarten), [`games/schiffe/`](games/schiffe), [`games/viergewinnt/`](games/viergewinnt), [`games/kritzelpost/`](games/kritzelpost), [`games/drueberdrunter/`](games/drueberdrunter), [`games/ausdruckssache/`](games/ausdruckssache), [`games/reingefallen/`](games/reingefallen), [`games/einerbleibt/`](games/einerbleibt), [`games/blockblast/`](games/blockblast) | die Spiele |
 | [`packages/protocol/`](packages/protocol) | WebSocket-Protokoll (zod-Schemas) |
 | [`packages/game-sdk/`](packages/game-sdk) | Schnittstelle und Laufzeit für Spiele |
 | [`e2e/`](e2e) | End-to-End-Tests im Browser und im Android-TV-Emulator |

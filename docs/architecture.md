@@ -28,7 +28,7 @@ Verbindlich ergänzend zu `docs/PLAN.md`. Protokolldetails: `docs/protocol.md`.
 | `server` | Fastify-HTTP, WS-Endpoint, Raumverwaltung, Rate-Limits, Auslieferung der gebauten Frontends. |
 | `tv-web` | TV-UI (10-Fuß, D-Pad): Start, Code + QR, Lobby, Spielauswahl, Ergebnis, Host-Funktionen per Fernbedienung. |
 | `controller-pwa` | Handy-UI: Code/QR-Join, Name + Avatar, Lobby, Host-Einstellungen, Controller-View des Spiels. |
-| `games/quiz`, `games/allesodernichts`, `games/kennstdu`, `games/zeichnen`, `games/schaetzen`, `games/sortiert`, `games/flunkern`, `games/wuerdeeher`, `games/stadtland`, `games/spion`, `games/tictactoe`, `games/wortgarten`, `games/schiffe`, `games/viergewinnt`, `games/kritzelpost`, `games/drueberdrunter`, `games/ausdruckssache`, `games/reingefallen`, `games/einerbleibt`, `games/blockblast` | je `manifest.json` (optional `icon`: Emoji für die Katalog-Kachel) + `src/server` + `src/tv` + `src/controller` + `src/shared.ts`. |
+| `games/quiz`, `games/allesodernichts`, `games/kennstdu`, `games/zeichnen`, `games/schaetzen`, `games/sortiert`, `games/flunkern`, `games/zweifelmuenze`, `games/wuerdeeher`, `games/stadtland`, `games/spion`, `games/tictactoe`, `games/wortgarten`, `games/schiffe`, `games/viergewinnt`, `games/kritzelpost`, `games/drueberdrunter`, `games/ausdruckssache`, `games/reingefallen`, `games/einerbleibt`, `games/blockblast` | je `manifest.json` (optional `icon`: Emoji für die Katalog-Kachel) + `src/server` + `src/tv` + `src/controller` + `src/shared.ts`. |
 | `android-tv` | Kotlin-Shell (kein npm-Workspace). |
 | `e2e` | Playwright-Browser-E2E, später Emulator-E2E. |
 
@@ -163,6 +163,7 @@ couchplay/
 ├─ games/viergewinnt/    Vier gewinnt                     Spiele-Agent
 ├─ games/kritzelpost/     Kritzelpost                      Spiele-Agent
 ├─ games/drueberdrunter/  Drüber oder drunter              Spiele-Agent
+├─ games/zweifelmuenze/   Zweifelmünze                     Spiele-Agent
 ├─ games/ausdruckssache/  Ausdruckssache                   Spiele-Agent
 ├─ games/reingefallen/    Reingefallen!                    Spiele-Agent
 ├─ games/einerbleibt/     Einer bleibt übrig               Spiele-Agent

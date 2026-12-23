@@ -20,6 +20,7 @@ export const CONTROLLER_VIEWS: Record<string, ViewModuleLoader<ControllerViewFac
   allesodernichts: () => import("@couchplay/game-allesodernichts/controller"),
   kritzelpost: () => import("@couchplay/game-kritzelpost/controller"),
   drueberdrunter: () => import("@couchplay/game-drueberdrunter/controller"),
+  zweifelmuenze: () => import("@couchplay/game-zweifelmuenze/controller"),
   ausdruckssache: () => import("@couchplay/game-ausdruckssache/controller"),
   reingefallen: () => import("@couchplay/game-reingefallen/controller"),
   einerbleibt: () => import("@couchplay/game-einerbleibt/controller"),

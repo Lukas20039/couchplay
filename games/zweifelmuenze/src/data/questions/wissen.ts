@@ -1,0 +1,33 @@
+// Kategorie Wissenschaft & Technik. Format siehe ../schema.ts; neue Fragen nur anhängen.
+export const WISSEN = `
+Welcher Planet ist der größte in unserem Sonnensystem? = Jupiter
+Welcher Planet ist der Sonne am nächsten? = Merkur
+Welches chemische Element hat das Symbol Au? = Gold
+Welches chemische Element hat das Symbol Fe? = Eisen
+Welches chemische Element hat das Symbol K? = Kalium ! Kalzium
+Welches Gas macht den größten Teil unserer Luft aus? = Stickstoff ! Sauerstoff
+Wie heißt der einzige Planet, der nach einer römischen Göttin benannt ist? = Venus
+Welches Organ pumpt Blut durch den Körper? = Herz
+Welches ist das größte Organ des Menschen? = Haut
+Welcher Knochen ist der längste im menschlichen Körper? = Oberschenkelknochen | Femur | Oberschenkel
+Wer stellte die Relativitätstheorie auf? = Albert Einstein | Einstein
+Wie heißt das härteste natürliche Mineral? = Diamant
+Wofür steht die Abkürzung WWW? = World Wide Web
+Wie viele Bit hat ein Byte? = 8
+Wer entdeckte das Penicillin? = Alexander Fleming | Fleming
+Welche Forscherin erhielt Nobelpreise in Physik und Chemie? = Marie Curie | Curie | Marie Skłodowska-Curie
+Welcher Planet ist für seine auffälligen Ringe bekannt? = Saturn
+Wie heißt die Galaxie, in der wir leben? = Milchstraße
+In welcher Einheit misst man den elektrischen Widerstand? = Ohm
+In welcher Einheit misst man die Frequenz? = Hertz | Hz
+Wie viele Zähne hat ein erwachsener Mensch mit Weisheitszähnen? = 32
+Wie viel Grad hat ein rechter Winkel? = 90 | 90 Grad
+Wie heißt die Zahl 3,14159… mit ihrem griechischen Namen? = Pi | Kreiszahl | Kreiszahl Pi
+Welches Metall ist bei Zimmertemperatur flüssig? = Quecksilber
+Wie heißt das Molekül, das unsere Erbinformation trägt, abgekürzt? = DNA | DNS | Desoxyribonukleinsäure
+Wer gründete gemeinsam mit Steve Wozniak die Firma Apple? = Steve Jobs | Jobs
+Welches Vitamin bildet die Haut mit Hilfe von Sonnenlicht? = Vitamin D | D | Vitamin D3 | D3 ! Vitamin A | Vitamin B | Vitamin C | Vitamin E | Vitamin K
+Wie viele Planeten hat unser Sonnensystem? = 8
+Welches Gerät zeigt immer nach Norden? = Kompass
+Mit welcher Skala wird die Stärke von Erdbeben umgangssprachlich angegeben? = Richterskala | Richter-Skala | Richter
+`;

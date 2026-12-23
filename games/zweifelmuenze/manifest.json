@@ -1,0 +1,45 @@
+{
+  "id": "zweifelmuenze",
+  "name": "Zweifelmünze",
+  "description": "Alle beantworten dieselbe Frage, aber eine Antwort bleibt verdeckt. Weiß die Person es wirklich oder blufft sie? Wer zweifelt, setzt eine Münze.",
+  "version": "0.1.0",
+  "minPlayers": 2,
+  "maxPlayers": 8,
+  "botSupport": false,
+  "accentColor": "#f2b632",
+  "icon": "🪙",
+  "settings": [
+    {
+      "type": "select",
+      "key": "hidden",
+      "label": "Wessen Antwort bleibt verdeckt?",
+      "options": [
+        { "value": "random", "label": "Zufall" },
+        { "value": "pick", "label": "Jemand wählt aus" },
+        { "value": "turn", "label": "Reihum" }
+      ],
+      "default": "random"
+    },
+    {
+      "type": "multiselect",
+      "key": "categories",
+      "label": "Themen",
+      "options": [
+        { "value": "oesterreich", "label": "Österreich" },
+        { "value": "welt", "label": "Länder & Städte" },
+        { "value": "geschichte", "label": "Geschichte" },
+        { "value": "natur", "label": "Tiere & Natur" },
+        { "value": "kultur", "label": "Film, Musik & Bücher" },
+        { "value": "wissen", "label": "Wissenschaft & Technik" },
+        { "value": "essen", "label": "Essen & Trinken" },
+        { "value": "sport", "label": "Sport & Spiele" }
+      ],
+      "default": ["oesterreich", "welt", "geschichte", "natur", "kultur", "wissen", "essen", "sport"],
+      "minSelected": 1
+    },
+    { "type": "number", "key": "rounds", "label": "Runden", "min": 3, "max": 15, "step": 1, "default": 8 },
+    { "type": "number", "key": "startCoins", "label": "Münzen am Anfang", "min": 1, "max": 10, "step": 1, "default": 3 },
+    { "type": "number", "key": "answerSeconds", "label": "Zeit zum Antworten (Sekunden)", "min": 20, "max": 90, "step": 5, "default": 40 },
+    { "type": "number", "key": "doubtSeconds", "label": "Zeit zum Zweifeln (Sekunden)", "min": 10, "max": 60, "step": 5, "default": 30 }
+  ]
+}
