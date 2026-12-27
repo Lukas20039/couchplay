@@ -34,7 +34,11 @@ export const de = {
   scan: {
     open: "📷 QR-Code scannen",
     title: "QR-Code scannen",
-    aim: "Halte die Kamera auf den QR-Code am Bildschirm.",
+    aim: "Halte die Kamera auf den QR-Code am Bildschirm. Zu weit weg? Zoome mit zwei Fingern oder dem Regler.",
+    zoom: "Zoom",
+    zoomIn: "Näher heran",
+    zoomOut: "Weiter weg",
+    zoomValue: (zoom: number) => `${zoom.toLocaleString("de-AT", { minimumFractionDigits: 1 })}×`,
     notOurs: "Das ist kein CouchPlay-Code. Nimm den QR-Code aus der Lobby.",
     photo: "📷 QR-Code fotografieren",
     photoEmpty: "Auf dem Foto ist kein QR-Code zu erkennen. Geh näher heran.",

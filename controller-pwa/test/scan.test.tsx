@@ -6,6 +6,7 @@ import { App } from "../src/App.js";
 import { createApp } from "../src/app.js";
 import { cameraProblem, codeFromScan } from "../src/lib/qr.js";
 import { saveProfile } from "../src/lib/storage.js";
+import { clampZoom, createCameraZoom } from "../src/lib/zoom.js";
 import { MockSocket } from "./helpers.js";
 
 const qr = vi.hoisted(() => ({ text: null as string | null }));
@@ -59,7 +60,58 @@ describe("codeFromScan", () => {
   });
 });
 
+describe("Kamera-Zoom", () => {
+  it("bleibt im Bereich 1× bis 5×", () => {
+    expect([0.2, 1.26, 9].map(clampZoom)).toEqual([1, 1.3, 5]);
+  });
+
+  it("nutzt die Kamera bis zu ihrer Grenze, bezogen auf den Startwert, und überspringt Zwischenwerte", async () => {
+    const applyConstraints = vi.fn(() => Promise.resolve());
+    const onApplied = vi.fn();
+    const zoom = createCameraZoom({ getCapabilities: () => ({ zoom: { min: 50, max: 300 } }), getSettings: () => ({ zoom: 100 }), applyConstraints } as never, onApplied);
+    zoom(2);
+    zoom(2.5);
+    zoom(5);
+    await wait(0);
+    expect(applyConstraints.mock.calls).toEqual([[{ advanced: [{ zoom: 200 }] }], [{ advanced: [{ zoom: 300 }] }]]);
+    expect(onApplied).toHaveBeenLastCalledWith(3);
+  });
+
+  it("ohne Kamera-Zoom oder bei Ablehnung übernimmt der Bildausschnitt", async () => {
+    const onApplied = vi.fn();
+    createCameraZoom({} as never, onApplied)(3);
+    createCameraZoom(undefined, onApplied)(3);
+    const applyConstraints = vi.fn(() => Promise.reject(new Error("no")));
+    const zoom = createCameraZoom({ getCapabilities: () => ({ zoom: { min: 1, max: 8 } }), applyConstraints } as never, onApplied);
+    zoom(2);
+    await wait(0);
+    zoom(3);
+    await wait(0);
+    expect(applyConstraints).toHaveBeenCalledTimes(1);
+    expect(onApplied).not.toHaveBeenCalled();
+  });
+});
+
 describe("Scanner", () => {
+  it("zoomt per Taste und mit zwei Fingern; das Bild folgt", async () => {
+    camera(() => Promise.resolve({ getTracks: () => [{ stop: () => undefined }] }));
+    await openScanner();
+    await act(() => q("qr-zoom-in")!.click());
+    expect(q("qr-zoom-value")!.textContent).toBe("1,5×");
+    const finger = (type: string, pointerId: number, clientX: number) =>
+      act(() => void q("qr-view")!.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId, clientX, clientY: 0 })));
+    await finger("pointerdown", 1, 0);
+    await finger("pointermove", 1, 10);
+    expect(q("qr-zoom-value")!.textContent).toBe("1,5×");
+    await finger("pointerdown", 2, 110);
+    await finger("pointermove", 2, 210);
+    expect(q("qr-zoom-value")!.textContent).toBe("3,0×");
+    expect(q("qr-video")!.style.transform).toBe("scale(3)");
+    await finger("pointerup", 2, 210);
+    await finger("pointermove", 1, 100);
+    expect(q("qr-zoom-value")!.textContent).toBe("3,0×");
+  });
+
   it("fremder Code → Hinweis; Raumcode ohne Profil → Namensseite, Kamera aus", async () => {
     const stop = vi.fn();
     camera(() => Promise.resolve({ getTracks: () => [{ stop }] }));

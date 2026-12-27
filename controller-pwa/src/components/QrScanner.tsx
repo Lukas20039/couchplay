@@ -3,9 +3,12 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { t } from "../i18n/index.js";
 import { cameraProblem, codeFromScan, decodePhoto, loadDecoder, type CameraProblem } from "../lib/qr.js";
+import { clampZoom, createCameraZoom, MAX_ZOOM, MIN_ZOOM } from "../lib/zoom.js";
 
 /** Abstand zwischen zwei Prüfungen (ms): flott genug und schont den Akku. */
 const SCAN_INTERVAL_MS = 150;
+/** Zoom-Schritt der Tasten − und +. */
+const ZOOM_STEP = 0.5;
 
 export function QrScanner({ onCode, onClose }: { onCode: (code: string) => void; onClose: () => void }) {
   const video = useRef<HTMLVideoElement>(null);
@@ -17,6 +20,43 @@ export function QrScanner({ onCode, onClose }: { onCode: (code: string) => void;
   const [hint, setHint] = useState<string | null>(null);
   const [reading, setReading] = useState(false);
   const done = useRef(false);
+  const [zoom, setZoom] = useState(MIN_ZOOM);
+  /** Anteil, den die Kamera selbst zoomt; den Rest macht der Bildausschnitt. */
+  const [cameraFactor, setCameraFactor] = useState(1);
+  const crop = Math.max(1, zoom / cameraFactor);
+  // Prüfschleife und Gesten brauchen den aktuellen Stand, nicht den vom letzten Rendern.
+  const cropNow = useRef(crop);
+  cropNow.current = crop;
+  const zoomNow = useRef(zoom);
+  const cameraZoom = useRef<((zoom: number) => void) | null>(null);
+  const fingers = useRef(new Map<number, { x: number; y: number }>());
+  const pinch = useRef<{ distance: number; zoom: number } | null>(null);
+
+  const changeZoom = (value: number): void => {
+    const next = clampZoom(value);
+    zoomNow.current = next;
+    setZoom(next);
+    cameraZoom.current?.(next);
+  };
+
+  const fingerDistance = (): number => {
+    const [a, b] = [...fingers.current.values()];
+    return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
+  };
+  const onFingerDown = (e: PointerEvent): void => {
+    fingers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const distance = fingerDistance();
+    pinch.current = fingers.current.size === 2 && distance > 0 ? { distance, zoom: zoomNow.current } : null;
+  };
+  const onFingerMove = (e: PointerEvent): void => {
+    if (!fingers.current.has(e.pointerId)) return;
+    fingers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch.current) changeZoom(pinch.current.zoom * (fingerDistance() / pinch.current.distance));
+  };
+  const onFingerUp = (e: PointerEvent): void => {
+    fingers.current.delete(e.pointerId);
+    pinch.current = null;
+  };
 
   /** true = Code übernommen. */
   const accept = (text: string): boolean => {
@@ -42,15 +82,19 @@ export function QrScanner({ onCode, onClose }: { onCode: (code: string) => void;
       stream?.getTracks().forEach((track) => track.stop());
     };
     const run = async (): Promise<void> => {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: "environment", width: { ideal: 1280 } } });
+      stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: "environment", width: { ideal: 1920 } } });
       // Während der Freigabe-Frage geschlossen: Kamera sofort wieder aus.
       if (closed) return stop();
       const el = video.current!;
       el.srcObject = stream;
+      cameraZoom.current = createCameraZoom(stream.getTracks()[0], (factor) => {
+        if (!closed) setCameraFactor(factor);
+      });
+      cameraZoom.current(zoomNow.current);
       const [decode] = await Promise.all([loadDecoder(), el.play()]);
       const tick = (): void => {
         if (closed) return;
-        const text = decode(el, el.videoWidth, el.videoHeight);
+        const text = decode(el, el.videoWidth, el.videoHeight, { zoom: cropNow.current });
         if (text !== null && accept(text)) return stop();
         timer = setTimeout(tick, SCAN_INTERVAL_MS);
       };
@@ -93,10 +137,43 @@ export function QrScanner({ onCode, onClose }: { onCode: (code: string) => void;
           {t.scan.problems[problem]}
         </p>
       ) : (
-        <div class="scan__view">
-          <video ref={video} class="scan__video" playsInline muted data-testid="qr-video" />
-          <span class="scan__frame" aria-hidden="true" />
-        </div>
+        <>
+          <div
+            class="scan__view"
+            data-testid="qr-view"
+            onPointerDown={onFingerDown}
+            onPointerMove={onFingerMove}
+            onPointerUp={onFingerUp}
+            onPointerCancel={onFingerUp}
+            onPointerLeave={onFingerUp}
+          >
+            <video ref={video} class="scan__video" style={{ transform: `scale(${crop})` }} playsInline muted data-testid="qr-video" />
+            <span class="scan__frame" aria-hidden="true" />
+          </div>
+          <div class="scan__zoom" role="group" aria-label={t.scan.zoom}>
+            <button type="button" class="scan__zoom-btn" aria-label={t.scan.zoomOut} disabled={zoom <= MIN_ZOOM} data-testid="qr-zoom-out" onClick={() => changeZoom(zoomNow.current - ZOOM_STEP)}>
+              −
+            </button>
+            <input
+              type="range"
+              class="scan__zoom-range"
+              min={MIN_ZOOM}
+              max={MAX_ZOOM}
+              step={0.1}
+              value={zoom}
+              aria-label={t.scan.zoom}
+              aria-valuetext={t.scan.zoomValue(zoom)}
+              data-testid="qr-zoom"
+              onInput={(e) => changeZoom(Number(e.currentTarget.value))}
+            />
+            <button type="button" class="scan__zoom-btn" aria-label={t.scan.zoomIn} disabled={zoom >= MAX_ZOOM} data-testid="qr-zoom-in" onClick={() => changeZoom(zoomNow.current + ZOOM_STEP)}>
+              +
+            </button>
+            <span class="scan__zoom-value" aria-hidden="true" data-testid="qr-zoom-value">
+              {t.scan.zoomValue(zoom)}
+            </span>
+          </div>
+        </>
       )}
       <p class="scan__hint" role="status" data-testid="qr-hint">
         {reading ? t.scan.reading : (hint ?? (problem ? "" : t.scan.aim))}

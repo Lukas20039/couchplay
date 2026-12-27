@@ -20,19 +20,25 @@ export function codeFromScan(text: string): string | null {
   }
 }
 
-export type Decoder = (source: CanvasImageSource, width: number, height: number, photo?: boolean) => string | null;
+export interface DecodeOptions {
+  photo?: boolean;
+  /** Nur die Bildmitte lesen: 2 = halbe Breite und Höhe, dafür doppelt so fein. */
+  zoom?: number;
+}
+export type Decoder = (source: CanvasImageSource, width: number, height: number, options?: DecodeOptions) => string | null;
 
 /** Lädt jsQR und liefert eine Funktion, die ein Bild prüft (null = kein QR-Code gefunden). */
 export async function loadDecoder(): Promise<Decoder> {
   const { default: jsQR } = await import("jsqr");
   const canvas = document.createElement("canvas");
   const g = canvas.getContext("2d", { willReadFrequently: true });
-  return (source, width, height, photo = false) => {
+  return (source, width, height, { photo = false, zoom = 1 } = {}) => {
     if (!g || width === 0 || height === 0) return null;
-    const scale = Math.min(1, (photo ? PHOTO_SIZE : FRAME_SIZE) / Math.max(width, height));
-    canvas.width = Math.max(1, Math.round(width * scale));
-    canvas.height = Math.max(1, Math.round(height * scale));
-    g.drawImage(source, 0, 0, canvas.width, canvas.height);
+    const [w, h] = [width / zoom, height / zoom];
+    const scale = Math.min(1, (photo ? PHOTO_SIZE : FRAME_SIZE) / Math.max(w, h));
+    canvas.width = Math.max(1, Math.round(w * scale));
+    canvas.height = Math.max(1, Math.round(h * scale));
+    g.drawImage(source, (width - w) / 2, (height - h) / 2, w, h, 0, 0, canvas.width, canvas.height);
     const { data } = g.getImageData(0, 0, canvas.width, canvas.height);
     return jsQR(data, canvas.width, canvas.height, { inversionAttempts: "dontInvert" })?.data ?? null;
   };
@@ -46,7 +52,7 @@ export async function decodePhoto(file: Blob): Promise<string | null> {
     const img = new Image();
     img.src = url;
     await img.decode();
-    return decode(img, img.naturalWidth, img.naturalHeight, true);
+    return decode(img, img.naturalWidth, img.naturalHeight, { photo: true });
   } finally {
     URL.revokeObjectURL(url);
   }

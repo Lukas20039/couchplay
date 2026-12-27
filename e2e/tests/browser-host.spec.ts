@@ -7,12 +7,11 @@ import { expect, test } from "./fixtures.js";
 import { roomLabel } from "./pages/phone.js";
 import { TvPage } from "./pages/tv.js";
 
-/** Bild unverzerrt in ein 640×480-Kamerabild setzen und als Y4M-Video (ein Einzelbild) schreiben. */
-function writeCameraVideo(png: Buffer, file: string): void {
+/** Bild unverzerrt in ein Kamerabild setzen (`share` = Anteil an der Bildhöhe) und als Y4M-Video (ein Einzelbild) schreiben. */
+function writeCameraVideo(png: Buffer, file: string, [W, H]: [number, number] = [640, 480], share = 0.8): void {
   const img = PNG.sync.read(png);
-  const [W, H] = [640, 480];
   const y = Buffer.alloc(W * H, 200);
-  const scale = Math.min((H * 0.8) / img.height, (W * 0.8) / img.width);
+  const scale = Math.min((H * share) / img.height, (W * share) / img.width);
   const w = Math.floor(img.width * scale);
   const h = Math.floor(img.height * scale);
   const [ox, oy] = [Math.floor((W - w) / 2), Math.floor((H - h) / 2)];
@@ -98,6 +97,32 @@ test.describe("QR-Scan in der PWA", () => {
       await page.getByTestId("join-button").click();
       await expect(page.getByTestId("lobby-status")).toBeVisible();
       await tv.expectPlayerCount(1);
+    } finally {
+      await browser.close();
+      rmSync(video, { force: true });
+    }
+  });
+
+  test("QR-Code weit weg: erst mit Zoom lesbar", async ({ lab, baseURL }, info) => {
+    test.skip(info.project.name !== "pixel7", "Die simulierte Kamera gibt es nur in Chromium.");
+    const tv = await lab.openTv();
+    const video = info.outputPath("kamera-weit.y4m");
+    writeCameraVideo(await tv.joinQr.screenshot(), video, [1920, 1080], 0.1);
+    const browser = await chromium.launch({
+      args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${video}`],
+    });
+    try {
+      const ctx = await browser.newContext({ ...devices["Pixel 7"], baseURL: baseURL!, permissions: ["camera"] });
+      const page = await ctx.newPage();
+      await page.goto("/");
+      await page.getByTestId("scan-open").click();
+      await expect.poll(() => page.getByTestId("qr-video").evaluate((v: HTMLVideoElement) => v.videoWidth)).toBe(1920);
+      // Ohne Zoom bleibt der Code unlesbar.
+      await page.waitForTimeout(2_000);
+      await expect(page.getByTestId("qr-scanner")).toBeVisible();
+      await lab.shot(page, "scan-zoom-1x");
+      await page.getByTestId("qr-zoom").fill("4");
+      await expect(page.getByTestId("profile-room")).toHaveText(roomLabel(await tv.code()));
     } finally {
       await browser.close();
       rmSync(video, { force: true });
