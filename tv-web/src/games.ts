@@ -24,5 +24,6 @@ export const TV_VIEWS: Record<string, ViewModuleLoader<TvViewFactory>> = {
   ausdruckssache: () => import("@couchplay/game-ausdruckssache/tv"),
   reingefallen: () => import("@couchplay/game-reingefallen/tv"),
   letztesprozent: () => import("@couchplay/game-letztesprozent/tv"),
+  blackjack: () => import("@couchplay/game-blackjack/tv"),
   einerbleibt: () => import("@couchplay/game-einerbleibt/tv"),
 };

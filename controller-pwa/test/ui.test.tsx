@@ -119,6 +119,51 @@ describe("Host bricht ab (In-App-Dialog)", () => {
   });
 });
 
+describe("Host verwaltet Spieler", () => {
+  const lobby = room({ players: [player("p1", { isHost: true }), player("p2", { color: 1 }), player("p3", { color: 2, connected: false })] });
+
+  it("Lobby: entfernen erst nach Rückfrage", async () => {
+    const { ws, root } = await joined(lobby);
+    await act(() => q(root, "manage-p2")!.click());
+    await act(() => q(root, "manage-kick")!.click());
+    expect(q(root, "confirm-dialog")!.textContent).toContain("P2");
+    expect(ws.sent.some((m) => m.t === "player.kick")).toBe(false);
+    await act(() => q(root, "confirm-yes")!.click());
+    expect(ws.lastSent()).toEqual({ t: "player.kick", playerId: "p2" });
+    expect(q(root, "confirm-dialog")).toBeNull();
+  });
+
+  it("Lobby: Host weitergeben; getrennte Spieler sind gesperrt", async () => {
+    const { ws, root } = await joined(lobby);
+    await act(() => q(root, "manage-p3")!.click());
+    expect((q(root, "manage-make-host") as HTMLButtonElement).disabled).toBe(true);
+    await act(() => q(root, "manage-cancel")!.click());
+    await act(() => q(root, "manage-p2")!.click());
+    await act(() => q(root, "manage-make-host")!.click());
+    expect(ws.lastSent()).toEqual({ t: "player.makeHost", playerId: "p2" });
+    expect(q(root, "manage-sheet")).toBeNull();
+  });
+
+  it("Nicht-Host sieht keine Verwaltung", async () => {
+    const players = [player("p1"), player("p2", { color: 1, isHost: true })];
+    const { ws, root } = await joined(room({ players, hostId: "p2" }));
+    expect(q(root, "manage-p2")).toBeNull();
+    await act(() => ws.receive({ t: "room.state", room: { ...gameRoom, players, hostId: "p2" } }));
+    expect(q(root, "manage-open")).toBeNull();
+  });
+
+  it("im Spiel über die Kopfleiste; geht der Spieler von selbst, schließt das Sheet", async () => {
+    const { ws, root } = await joined(gameRoom);
+    await act(() => q(root, "manage-open")!.click());
+    await act(() => q(root, "manage-p2")!.click());
+    expect(q(root, "manage-kick")).not.toBeNull();
+    await act(() => ws.receive({ t: "room.state", room: { ...gameRoom, players: [player("p1", { isHost: true })] } }));
+    await flush();
+    expect(q(root, "manage-sheet")).toBeNull();
+    expect(ws.sent.some((m) => m.t === "player.kick")).toBe(false);
+  });
+});
+
 describe("Ergebnis", () => {
   it("Top 3 als Podium (2-1-3), weitere Plätze als Liste", async () => {
     const players = ["p1", "p2", "p3", "p4"].map((id, i) => player(id, { color: i, isHost: id === "p1" }));

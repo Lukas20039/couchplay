@@ -6,6 +6,7 @@ import { useEffect, useState } from "preact/hooks";
 import { Avatar, SelfBar } from "../components/common.js";
 import { ConfirmDialog } from "../components/ConfirmDialog.js";
 import { EveningResults, nextGameName } from "../components/Evening.js";
+import { ManageButton, ManageSheet } from "../components/ManageSheet.js";
 import { useApp, useAppState } from "../hooks.js";
 import { t } from "../i18n/index.js";
 import { firstTime, resultsKey } from "../lib/once.js";
@@ -48,6 +49,7 @@ export function Results() {
   const evening = room.evening ?? null;
   const upcoming = evening ? nextGameName(room, s.catalog) : null;
   const [askEnd, setAskEnd] = useState(false);
+  const [managing, setManaging] = useState(false);
 
   // Nur wenn der Übergang Spiel → Ergebnis live erlebt wurde, und pro Runde nur einmal
   // (Reload/Reconnect auf dem Ergebnis-Screen vibriert nicht erneut).
@@ -64,7 +66,7 @@ export function Results() {
 
   return (
     <main class="screen screen--results">
-      {me && <SelfBar player={me} />}
+      {me && <SelfBar player={me} right={host ? <ManageButton onOpen={() => setManaging(true)} /> : null} />}
       <section class="results" data-testid="results">
         <h1 class="subtitle">{game ? t.results.titleGame(game.name) : t.results.title}</h1>
         {bot ? (
@@ -147,6 +149,7 @@ export function Results() {
           <p class="hint">{t.results.waitHost}</p>
         )}
       </footer>
+      {managing && host && <ManageSheet onClose={() => setManaging(false)} />}
       {askEnd && (
         <ConfirmDialog
           text={t.evening.endConfirm}

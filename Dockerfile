@@ -40,6 +40,7 @@ COPY games/zweifelmuenze/package.json games/zweifelmuenze/
 COPY games/ausdruckssache/package.json games/ausdruckssache/
 COPY games/reingefallen/package.json games/reingefallen/
 COPY games/letztesprozent/package.json games/letztesprozent/
+COPY games/blackjack/package.json games/blackjack/
 COPY games/einerbleibt/package.json games/einerbleibt/
 COPY server/package.json server/
 COPY tv-web/package.json tv-web/
@@ -86,6 +87,7 @@ COPY --from=build /app/games/zweifelmuenze/package.json games/zweifelmuenze/
 COPY --from=build /app/games/ausdruckssache/package.json games/ausdruckssache/
 COPY --from=build /app/games/reingefallen/package.json games/reingefallen/
 COPY --from=build /app/games/letztesprozent/package.json games/letztesprozent/
+COPY --from=build /app/games/blackjack/package.json games/blackjack/
 COPY --from=build /app/games/einerbleibt/package.json games/einerbleibt/
 COPY --from=build /app/server/package.json server/
 COPY --from=build /app/tv-web/package.json tv-web/

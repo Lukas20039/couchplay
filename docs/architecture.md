@@ -28,7 +28,7 @@ Verbindlich ergänzend zu `docs/PLAN.md`. Protokolldetails: `docs/protocol.md`.
 | `server` | Fastify-HTTP, WS-Endpoint, Raumverwaltung, Rate-Limits, Auslieferung der gebauten Frontends. |
 | `tv-web` | TV-UI (10-Fuß, D-Pad): Start, Code + QR, Lobby, Spielauswahl, Ergebnis, Host-Funktionen per Fernbedienung. |
 | `controller-pwa` | Handy-UI: Code/QR-Join, Name + Avatar, Lobby, Host-Einstellungen, Controller-View des Spiels. |
-| `games/quiz`, `games/allesodernichts`, `games/kennstdu`, `games/zeichnen`, `games/schaetzen`, `games/sortiert`, `games/letztesprozent`, `games/flunkern`, `games/zweifelmuenze`, `games/wuerdeeher`, `games/stadtland`, `games/spion`, `games/tictactoe`, `games/wortgarten`, `games/schiffe`, `games/viergewinnt`, `games/kritzelpost`, `games/drueberdrunter`, `games/ausdruckssache`, `games/reingefallen`, `games/einerbleibt`, `games/blockblast` | je `manifest.json` (optional `icon`: Emoji für die Katalog-Kachel) + `src/server` + `src/tv` + `src/controller` + `src/shared.ts`. |
+| `games/quiz`, `games/allesodernichts`, `games/kennstdu`, `games/zeichnen`, `games/schaetzen`, `games/sortiert`, `games/letztesprozent`, `games/blackjack`, `games/flunkern`, `games/zweifelmuenze`, `games/wuerdeeher`, `games/stadtland`, `games/spion`, `games/tictactoe`, `games/wortgarten`, `games/schiffe`, `games/viergewinnt`, `games/kritzelpost`, `games/drueberdrunter`, `games/ausdruckssache`, `games/reingefallen`, `games/einerbleibt`, `games/blockblast` | je `manifest.json` (optional `icon`: Emoji für die Katalog-Kachel) + `src/server` + `src/tv` + `src/controller` + `src/shared.ts`. |
 | `android-tv` | Kotlin-Shell (kein npm-Workspace). |
 | `e2e` | Playwright-Browser-E2E, später Emulator-E2E. |
 
@@ -53,7 +53,7 @@ Dev: Server auf 8080, `tv-web` Vite 5173, `controller-pwa` Vite 5174; Vite proxy
 
 - **tv** – eine Verbindung pro Raum, erstellt den Raum, hält `tvToken`. Darf Spiel wählen, Settings ändern, starten, abbrechen, kicken, Raum schließen. Empfängt `game.tv`.
 - **player** – Handy, bis zu 8 pro Raum. Sendet `game.input`, empfängt nur die eigene `game.view`.
-- **host** – der Spieler mit `isHost=true` (zuerst beigetreten). Hat zusätzlich die Lobby-Rechte des TV (Tabelle `CLIENT_MESSAGE_RULES`). Verlässt der Host den Raum endgültig, wird der am längsten anwesende Spieler Host. Während der Gnadenfrist bleibt er Host.
+- **host** – der Spieler mit `isHost=true` (zuerst beigetreten). Hat zusätzlich die Lobby-Rechte des TV (Tabelle `CLIENT_MESSAGE_RULES`). Verlässt der Host den Raum endgültig, wird der am längsten anwesende Spieler Host. Während der Gnadenfrist bleibt er Host. Host oder TV können die Rolle jederzeit weitergeben (`player.makeHost`).
 
 ## 4. Raum-Lebenszyklus
 
@@ -167,6 +167,7 @@ couchplay/
 ├─ games/ausdruckssache/  Ausdruckssache                   Spiele-Agent
 ├─ games/reingefallen/    Reingefallen!                    Spiele-Agent
 ├─ games/letztesprozent/  Das letzte Prozent               Spiele-Agent
+├─ games/blackjack/       Blackjack                        Spiele-Agent
 ├─ games/einerbleibt/     Einer bleibt übrig               Spiele-Agent
 ├─ games/tictactoe/      TicTacToe                        Spiele-Agent (Phase 3)
 ├─ games/wortgarten/     Wortgarten                       Spiele-Agent

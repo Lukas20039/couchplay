@@ -81,6 +81,8 @@ export const PlayerProgressSchema = z.object({
 });
 /** TV oder Host entfernt einen Spieler. */
 export const PlayerKickSchema = z.object({ t: z.literal("player.kick"), playerId: PlayerIdSchema, ...rid });
+/** TV oder Host macht einen (verbundenen) Spieler zum Host; der bisherige Host spielt normal weiter. */
+export const PlayerMakeHostSchema = z.object({ t: z.literal("player.makeHost"), playerId: PlayerIdSchema, ...rid });
 /** TV oder Host wählt ein Spiel aus dem Katalog. Settings werden auf Defaults gesetzt. */
 export const LobbySelectGameSchema = z.object({ t: z.literal("lobby.selectGame"), gameId: GameIdSchema, ...rid });
 /** TV oder Host ändert Einstellungen (Teilmenge; wird mit aktuellen Werten gemergt). */
@@ -152,6 +154,7 @@ export const ClientMessageSchema = z.discriminatedUnion("t", [
   PlayerUpdateSchema,
   PlayerProgressSchema,
   PlayerKickSchema,
+  PlayerMakeHostSchema,
   LobbySelectGameSchema,
   LobbyUpdateSettingsSchema,
   LobbyStartSchema,
@@ -189,7 +192,8 @@ export const CLIENT_MESSAGE_RULES: Record<
   "room.close": { actors: ["tv"], phases: ["lobby", "game", "results"] },
   "player.update": { actors: ["player", "host"], phases: ["lobby", "results"] },
   "player.progress": { actors: ["player", "host"], phases: ["lobby", "results"] },
-  "player.kick": { actors: ["tv", "host"], phases: ["lobby", "results"] },
+  "player.kick": { actors: ["tv", "host"], phases: ["lobby", "game", "results"] },
+  "player.makeHost": { actors: ["tv", "host"], phases: ["lobby", "game", "results"] },
   "lobby.selectGame": { actors: ["tv", "host"], phases: ["lobby", "results"] },
   "lobby.updateSettings": { actors: ["tv", "host"], phases: ["lobby", "results"] },
   "lobby.start": { actors: ["tv", "host"], phases: ["lobby", "results"] },

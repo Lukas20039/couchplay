@@ -21,6 +21,7 @@ import zweifelmuenze from "@couchplay/game-zweifelmuenze/server";
 import ausdruckssache from "@couchplay/game-ausdruckssache/server";
 import reingefallen from "@couchplay/game-reingefallen/server";
 import letztesprozent from "@couchplay/game-letztesprozent/server";
+import blackjack from "@couchplay/game-blackjack/server";
 import einerbleibt from "@couchplay/game-einerbleibt/server";
 
-export const BUILTIN_GAMES: readonly AnyGameDefinition[] = [quiz, allesodernichts, reingefallen, letztesprozent, schaetzen, drueberdrunter, sortiert, flunkern, zweifelmuenze, zeichnen, kritzelpost, ausdruckssache, kennstdu, wuerdeeher, stadtland, einerbleibt, spion, tictactoe, wortgarten, schiffe, viergewinnt, blockblast];
+export const BUILTIN_GAMES: readonly AnyGameDefinition[] = [quiz, allesodernichts, reingefallen, letztesprozent, blackjack, schaetzen, drueberdrunter, sortiert, flunkern, zweifelmuenze, zeichnen, kritzelpost, ausdruckssache, kennstdu, wuerdeeher, stadtland, einerbleibt, spion, tictactoe, wortgarten, schiffe, viergewinnt, blockblast];

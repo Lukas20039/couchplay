@@ -491,6 +491,18 @@ export class Room {
     return undefined;
   }
 
+  /** Host-Rolle weitergeben; nur an verbundene Spieler, sonst könnte niemand mehr bedienen. */
+  makeHost(targetId: PlayerId): HandlerResult {
+    const player = this.players.find((p) => p.id === targetId);
+    if (!player) return fail("PLAYER_NOT_FOUND", "Spieler unbekannt");
+    if (!player.connected) return fail("PLAYER_NOT_CONNECTED", "Spieler ist getrennt");
+    if (this.hostId === targetId) return undefined;
+    this.hostId = targetId;
+    this.log.info({ playerId: targetId }, "Host weitergegeben");
+    this.broadcastState();
+    return undefined;
+  }
+
   updatePlayer(playerId: PlayerId, rawName: string | undefined, avatar: AvatarId | undefined): HandlerResult {
     const player = this.players.find((p) => p.id === playerId);
     if (!player) return fail("NOT_IN_ROOM", "Nicht im Raum");

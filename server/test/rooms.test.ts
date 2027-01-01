@@ -168,6 +168,49 @@ describe("Host-Wechsel, leave, kick", () => {
     await tv.state((r) => r.players.length === 1);
   });
 
+  it("player.kick im laufenden Spiel: Ziel fliegt raus, das Spiel läuft weiter", async () => {
+    server = await startServer();
+    const { tv, code } = await createRoom(server);
+    const a = await joinPlayer(server, code, "Anna");
+    const b = await joinPlayer(server, code, "Bernd");
+    a.client.send({ t: "lobby.selectGame", gameId: "testgame" });
+    a.client.send({ t: "lobby.start" });
+    await tv.state((r) => r.phase === "game" && r.gamePlayerIds.length === 2);
+    a.client.send({ t: "player.kick", playerId: b.playerId });
+    expect((await b.client.next("room.closed")).reason).toBe("kicked");
+    const room = await tv.state((r) => r.phase === "game" && r.players.length === 1);
+    expect(room.hostId).toBe(a.playerId);
+  });
+
+  it("player.makeHost: Host gibt ab, verliert seine Rechte; nur Host/TV, nur an Verbundene", async () => {
+    server = await startServer();
+    const { tv, code } = await createRoom(server);
+    const a = await joinPlayer(server, code, "Anna");
+    const b = await joinPlayer(server, code, "Bernd");
+    const c = await joinPlayer(server, code, "Clara");
+    b.client.send({ t: "player.makeHost", playerId: b.playerId });
+    await b.client.error("NOT_ALLOWED");
+    a.client.send({ t: "player.makeHost", playerId: "p_unbekannt" });
+    await a.client.error("PLAYER_NOT_FOUND");
+    a.client.send({ t: "player.makeHost", playerId: b.playerId });
+    const room = await tv.state((r) => r.hostId === b.playerId);
+    expect(room.players.filter((p) => p.isHost).map((p) => p.id)).toEqual([b.playerId]);
+    expect(room.players).toHaveLength(3);
+    a.client.send({ t: "player.kick", playerId: b.playerId });
+    await a.client.error("NOT_ALLOWED");
+    // Getrennte Spieler können nicht Host werden.
+    c.client.close();
+    await tv.state((r) => r.players.some((p) => p.id === c.playerId && !p.connected));
+    b.client.send({ t: "player.makeHost", playerId: c.playerId });
+    await b.client.error("PLAYER_NOT_CONNECTED");
+    // Auch im Spiel, und auch vom TV aus.
+    b.client.send({ t: "lobby.selectGame", gameId: "testgame" });
+    b.client.send({ t: "lobby.start" });
+    await tv.state((r) => r.phase === "game");
+    tv.send({ t: "player.makeHost", playerId: a.playerId });
+    await tv.state((r) => r.phase === "game" && r.hostId === a.playerId);
+  });
+
   it("player.update ändert Name/Avatar, prüft Eindeutigkeit", async () => {
     server = await startServer();
     const { tv, code } = await createRoom(server);

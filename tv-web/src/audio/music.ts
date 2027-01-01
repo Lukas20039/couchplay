@@ -40,6 +40,8 @@ export const TRACKS: Record<string, Track> = {
   zweifelmuenze: { file: "flunkern.mp3", overlap: 0.8 },
   // Teilt sich das ruhige Stück mit dem anderen Ratespiel.
   letztesprozent: { file: "quiz.mp3", overlap: 1.5 },
+  // Teilt sich das Stück mit dem anderen Zockerspiel.
+  blackjack: { file: "allesodernichts.mp3", overlap: 0.8 },
   allesodernichts: { file: "allesodernichts.mp3", overlap: 0.8 },
 };
 

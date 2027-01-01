@@ -66,7 +66,8 @@ Spalte „Wer/Phase": Berechtigung nach Handshake (`CLIENT_MESSAGE_RULES`). Vers
 | `room.close` | – | tv · alle | `room.closed{closed_by_tv}` an alle |
 | `player.update` | `name?, avatar?` | player/host · lobby, results | `room.state` |
 | `player.progress` | `progress: Record<gameId, number>` (≤ 32) | player/host · lobby, results | `room.state`, falls sich `room.progress` ändert. Ersetzt die Werte des Spielers; nur Spiele mit `progressKey`, Rate-Limit wie `player.update` |
-| `player.kick` | `playerId` | tv/host · lobby, results | Ziel: `room.closed{kicked}` + Close 4003; alle: `room.state` |
+| `player.kick` | `playerId` | tv/host · alle | Ziel: `room.closed{kicked}` + Close 4003; alle: `room.state`. Im Spiel wie `room.leave` des Spielers |
+| `player.makeHost` | `playerId` | tv/host · alle | `room.state` mit neuer `hostId`; `PLAYER_NOT_FOUND`, `PLAYER_NOT_CONNECTED` |
 | `lobby.selectGame` | `gameId` | tv/host · lobby, results | `room.state` (Settings = Defaults, Phase → lobby) |
 | `lobby.updateSettings` | `settings` (Teilmenge) | tv/host · lobby, results | `room.state` oder `INVALID_SETTINGS` |
 | `lobby.start` | `playerIds?` (1–8, eindeutig) | tv/host · lobby, results | `room.state{phase:"game", gamePlayerIds}` + erste `game.tv`/`game.view` |
@@ -91,6 +92,7 @@ Beispiele:
 {"t":"room.close"}
 {"t":"player.update","name":"Anni","avatar":"eule"}
 {"t":"player.kick","playerId":"p_8hd02k"}
+{"t":"player.makeHost","playerId":"p_8hd02k"}
 {"t":"lobby.selectGame","gameId":"quiz"}
 {"t":"player.progress","progress":{"wortgarten":420}}
 {"t":"lobby.updateSettings","settings":{"rounds":15,"categories":["sport","geografie"]}}
@@ -167,7 +169,7 @@ Beispiele:
 | `PLAYER_COUNT` | Teilnehmerzahl außerhalb min/max | start |
 | `INVALID_SETTINGS` | Settings passen nicht zum Manifest | updateSettings |
 | `INVALID_INPUT` | `game.input.data` vom Spielschema abgelehnt | game.input |
-| `PLAYER_NOT_FOUND` | Ziel-Spieler unbekannt | kick, start (`playerIds`) |
+| `PLAYER_NOT_FOUND` | Ziel-Spieler unbekannt | kick, makeHost, start (`playerIds`) |
 | `PLAYER_NOT_CONNECTED` | ausgewählter Teilnehmer getrennt | start (`playerIds`) |
 | `INTERNAL` | Serverfehler / Spiel-Exception | alle |
 

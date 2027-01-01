@@ -7,6 +7,7 @@ import { useEffect, useState } from "preact/hooks";
 import { Avatar, SelfBar } from "../components/common.js";
 import { ConfirmDialog } from "../components/ConfirmDialog.js";
 import { EveningCard, EveningPlanner, eveningStartLabel } from "../components/Evening.js";
+import { ManageSheet } from "../components/ManageSheet.js";
 import { ProfileSheet } from "../components/ProfileSheet.js";
 import { useApp, useAppState } from "../hooks.js";
 import { t } from "../i18n/index.js";
@@ -26,6 +27,7 @@ export function Lobby() {
   const [askLeave, setAskLeave] = useState(false);
   const [editing, setEditing] = useState(false);
   const [planning, setPlanning] = useState(false);
+  const [managing, setManaging] = useState<string | null>(null);
   const evening = room.evening ?? null;
 
   // Spielwechsel → wieder automatische Vorauswahl (füllt bis maxPlayers nach).
@@ -61,7 +63,7 @@ export function Lobby() {
 
         {host && !planning && <HostPanel game={game} selection={selection} setSelection={setSelection} chooseGame={!evening} />}
 
-        <PlayerList players={room.players} selfId={s.playerId} onEditSelf={() => setEditing(true)} />
+        <PlayerList players={room.players} selfId={s.playerId} onEditSelf={() => setEditing(true)} onManage={host ? setManaging : null} />
 
         <button
           type="button"
@@ -74,6 +76,7 @@ export function Lobby() {
       </section>
       {host && !planning && <StartButton selection={selection} label={evening ? eveningStartLabel(evening) : undefined} />}
       {editing && me && <ProfileSheet me={me} onClose={() => setEditing(false)} />}
+      {host && managing && <ManageSheet playerId={managing} onClose={() => setManaging(null)} />}
       {askLeave && (
         <ConfirmDialog
           text={t.lobby.leaveConfirm}
@@ -90,7 +93,15 @@ export function Lobby() {
   );
 }
 
-function PlayerList({ players, selfId, onEditSelf }: { players: readonly Player[]; selfId: string | null; onEditSelf(): void }) {
+interface PlayerListProps {
+  players: readonly Player[];
+  selfId: string | null;
+  onEditSelf(): void;
+  /** Nur Host: andere Spieler antippen → entfernen oder zum Host machen. */
+  onManage: ((playerId: string) => void) | null;
+}
+
+function PlayerList({ players, selfId, onEditSelf, onManage }: PlayerListProps) {
   return (
     <section class="players" aria-labelledby="players-h">
       <h2 id="players-h" class="subtitle">
@@ -111,12 +122,21 @@ function PlayerList({ players, selfId, onEditSelf }: { players: readonly Player[
                   {t.lobby.edit}
                 </span>
               )}
+              {!self && onManage && (
+                <span class="player__edit" aria-hidden="true">
+                  {t.manage.row}
+                </span>
+              )}
             </>
           );
           return (
-            <li key={p.id} class={`player${p.connected ? "" : " player--away"}${self ? " player--self" : ""}`} style={{ "--c": `var(--p${p.color})` }}>
+            <li key={p.id} class={`player${p.connected ? "" : " player--away"}${self || onManage ? " player--self" : ""}`} style={{ "--c": `var(--p${p.color})` }}>
               {self ? (
                 <button type="button" class="player__btn" data-testid="edit-profile" aria-label={t.lobby.editProfile} onClick={onEditSelf}>
+                  {inner}
+                </button>
+              ) : onManage ? (
+                <button type="button" class="player__btn" data-testid={`manage-${p.id}`} aria-label={t.manage.rowLabel(p.name)} onClick={() => onManage(p.id)}>
                   {inner}
                 </button>
               ) : (

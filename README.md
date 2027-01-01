@@ -19,7 +19,8 @@ ganz ohne App-Installation am Handy. Vorbild: Netflix Games und Jackbox.
    Namen und Avatar wählen. Läuft im Browser auf iPhone und Android und lässt sich als PWA
    auf den Home-Bildschirm legen.
 3. **Spielen.** Wer zuerst beitritt, ist Host und wählt Spiel und Einstellungen –
-   am Handy oder mit der TV-Fernbedienung.
+   am Handy oder mit der TV-Fernbedienung. Der Host kann am Handy Mitspieler entfernen und die
+   Host-Rolle weitergeben, auch mitten im Spiel.
 
 | TV: Lobby mit Code und QR | Handy: Beitreten |
 |---|---|
@@ -75,6 +76,17 @@ geschätzt. Schon gestellte Rätsel merkt sich jedes Handy.
 | Rätsel am TV | Handy |
 |---|---|
 | ![Das letzte Prozent am TV](docs/screenshots/tv-letztesprozent.png) | <img src="docs/screenshots/phone-letztesprozent.png" width="220" alt="Rätsel lösen am Handy"> |
+
+### 🃏 Blackjack · 1–8 Spieler
+
+Alle gemeinsam gegen den Dealer: Am Handy Chips setzen, zwei Karten bekommen und möglichst nah an 21 kommen. Alle
+entscheiden gleichzeitig (Karte, Halten, Verdoppeln oder ein Paar teilen), danach deckt der Dealer am Fernseher auf und
+zieht bis 17. Blackjack zahlt 3 zu 2. Wer pleite ist, bekommt Chips vom Haus und spielt weiter, am Ende gewinnt, wer
+die meisten hat. Gespielt wird nur um Spielchips, nicht um Geld.
+
+| Tisch am TV | Handy |
+|---|---|
+| ![Blackjack am TV](docs/screenshots/tv-blackjack.png) | <img src="docs/screenshots/phone-blackjack.png" width="220" alt="Eigene Hand am Handy"> |
 
 ### 💬 Wie gut kennst du mich? · 2–8 Spieler
 
@@ -399,7 +411,7 @@ Live-Kamera braucht HTTPS, sonst geht ein Foto vom Code. Optional über *Teilen 
 | [`tv-web/`](tv-web) | TV-Oberfläche (Preact), komplett per Fernbedienung bedienbar |
 | [`controller-pwa/`](controller-pwa) | Handy-Controller als PWA |
 | [`android-tv/`](android-tv) | Android-TV-App (Kotlin) |
-| [`games/quiz/`](games/quiz), [`games/allesodernichts/`](games/allesodernichts), [`games/kennstdu/`](games/kennstdu), [`games/zeichnen/`](games/zeichnen), [`games/schaetzen/`](games/schaetzen), [`games/sortiert/`](games/sortiert), [`games/flunkern/`](games/flunkern), [`games/zweifelmuenze/`](games/zweifelmuenze), [`games/wuerdeeher/`](games/wuerdeeher), [`games/stadtland/`](games/stadtland), [`games/spion/`](games/spion), [`games/tictactoe/`](games/tictactoe), [`games/wortgarten/`](games/wortgarten), [`games/schiffe/`](games/schiffe), [`games/viergewinnt/`](games/viergewinnt), [`games/kritzelpost/`](games/kritzelpost), [`games/drueberdrunter/`](games/drueberdrunter), [`games/ausdruckssache/`](games/ausdruckssache), [`games/reingefallen/`](games/reingefallen), [`games/letztesprozent/`](games/letztesprozent), [`games/einerbleibt/`](games/einerbleibt), [`games/blockblast/`](games/blockblast) | die Spiele |
+| [`games/quiz/`](games/quiz), [`games/allesodernichts/`](games/allesodernichts), [`games/kennstdu/`](games/kennstdu), [`games/zeichnen/`](games/zeichnen), [`games/schaetzen/`](games/schaetzen), [`games/sortiert/`](games/sortiert), [`games/flunkern/`](games/flunkern), [`games/zweifelmuenze/`](games/zweifelmuenze), [`games/wuerdeeher/`](games/wuerdeeher), [`games/stadtland/`](games/stadtland), [`games/spion/`](games/spion), [`games/tictactoe/`](games/tictactoe), [`games/wortgarten/`](games/wortgarten), [`games/schiffe/`](games/schiffe), [`games/viergewinnt/`](games/viergewinnt), [`games/kritzelpost/`](games/kritzelpost), [`games/drueberdrunter/`](games/drueberdrunter), [`games/ausdruckssache/`](games/ausdruckssache), [`games/reingefallen/`](games/reingefallen), [`games/letztesprozent/`](games/letztesprozent), [`games/blackjack/`](games/blackjack), [`games/einerbleibt/`](games/einerbleibt), [`games/blockblast/`](games/blockblast) | die Spiele |
 | [`packages/protocol/`](packages/protocol) | WebSocket-Protokoll (zod-Schemas) |
 | [`packages/game-sdk/`](packages/game-sdk) | Schnittstelle und Laufzeit für Spiele |
 | [`e2e/`](e2e) | End-to-End-Tests im Browser und im Android-TV-Emulator |

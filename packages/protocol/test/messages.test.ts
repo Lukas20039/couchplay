@@ -44,6 +44,7 @@ const clientExamples: ClientMessage[] = [
   { t: "player.update", name: "Anni" },
   { t: "player.progress", progress: { wortgarten: 420 } },
   { t: "player.kick", playerId: "p_2" },
+  { t: "player.makeHost", playerId: "p_2" },
   { t: "lobby.selectGame", gameId: "tictactoe" },
   { t: "lobby.updateSettings", settings: { difficulty: "leicht" } },
   { t: "lobby.start" },

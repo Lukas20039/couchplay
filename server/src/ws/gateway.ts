@@ -350,6 +350,8 @@ export class Gateway {
       }
       case "player.kick":
         return room.kick(msg.playerId);
+      case "player.makeHost":
+        return room.makeHost(msg.playerId);
       case "lobby.selectGame":
         return room.selectGame(msg.gameId);
       case "lobby.updateSettings":

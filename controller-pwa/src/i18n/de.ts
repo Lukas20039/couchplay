@@ -165,6 +165,21 @@ export const de = {
     unknownPlayer: "Ehemaliger Spieler",
   },
 
+  manage: {
+    /** Knopf in Spiel und Ergebnis (nur Symbol, daher vorlesbarer Text). */
+    open: "Spieler verwalten",
+    icon: "👥",
+    row: "verwalten",
+    rowLabel: (name: string) => `${name} verwalten`,
+    title: "Spieler verwalten",
+    makeHost: "Zum Host machen",
+    makeHostHint: "Der Host wählt Spiele aus und startet sie. Du spielst danach normal weiter.",
+    makeHostAway: "Gerade getrennt – kann im Moment nicht Host werden.",
+    kick: "Aus dem Raum entfernen",
+    kickConfirm: (name: string) => `${name} wirklich aus dem Raum entfernen?`,
+    kickYes: "Entfernen",
+  },
+
   dialog: {
     cancel: "Zurück",
   },

@@ -1,0 +1,16 @@
+{
+  "id": "blackjack",
+  "name": "Blackjack",
+  "description": "Alle gemeinsam gegen den Dealer: Chips setzen, Karten ziehen und möglichst nah an 21 kommen. Gespielt wird nur um Spielchips.",
+  "version": "0.1.0",
+  "minPlayers": 1,
+  "maxPlayers": 8,
+  "botSupport": false,
+  "accentColor": "#2fbf71",
+  "icon": "🃏",
+  "settings": [
+    { "type": "number", "key": "rounds", "label": "Runden", "min": 3, "max": 20, "step": 1, "default": 8 },
+    { "type": "number", "key": "startChips", "label": "Startchips", "min": 200, "max": 2000, "step": 100, "default": 1000 },
+    { "type": "number", "key": "seconds", "label": "Zeit zum Setzen und Spielen (Sekunden)", "min": 15, "max": 60, "step": 5, "default": 30 }
+  ]
+}

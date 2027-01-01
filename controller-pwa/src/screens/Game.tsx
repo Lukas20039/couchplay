@@ -4,6 +4,7 @@ import { isSpectator } from "@couchplay/protocol";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { SelfBar } from "../components/common.js";
 import { ConfirmDialog } from "../components/ConfirmDialog.js";
+import { ManageButton, ManageSheet } from "../components/ManageSheet.js";
 import { CONTROLLER_VIEWS } from "../games.js";
 import { useApp, useAppState } from "../hooks.js";
 import { errorText, t } from "../i18n/index.js";
@@ -20,11 +21,15 @@ export function GameScreen() {
   const spectator = !!s.playerId && isSpectator(room, s.playerId);
   const gameId = room.selectedGameId;
   const [askAbort, setAskAbort] = useState(false);
+  const [managing, setManaging] = useState(false);
 
   const abort = host ? (
-    <button type="button" class="link link--quiet" data-testid="abort-button" onClick={() => setAskAbort(true)}>
-      {t.game.abort}
-    </button>
+    <>
+      <ManageButton onOpen={() => setManaging(true)} />
+      <button type="button" class="link link--quiet" data-testid="abort-button" onClick={() => setAskAbort(true)}>
+        {t.game.abort}
+      </button>
+    </>
   ) : null;
 
   return (
@@ -42,6 +47,7 @@ export function GameScreen() {
           {t.skip.button}
         </button>
       )}
+      {managing && host && <ManageSheet onClose={() => setManaging(false)} />}
       {askAbort && host && (
         <ConfirmDialog
           text={t.game.abortConfirm}

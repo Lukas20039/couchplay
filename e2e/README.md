@@ -23,6 +23,7 @@ freien Port (`E2E_PORT` überschreibt), `PUBLIC_URL=http://127.0.0.1:<port>`, `N
 
 | Spec | Inhalt |
 |---|---|
+| `host.spec.ts` | Host-Rolle weitergeben, Spieler im laufenden Spiel entfernen, Sperre für den Raum |
 | `join.spec.ts` | QR aus TV-Screenshot = `data-join-url` → Profilschritt; Code per Tastatur, falscher Code → Meldung |
 | `browser-host.spec.ts` | Hosten im Browser (`/host`, nur Maus, mehrere Fensterformate); QR-Scan in der PWA mit simulierter Kamera und per Foto |
 | `kritzelpost.spec.ts` | komplettes Spiel zu dritt |
@@ -31,6 +32,7 @@ freien Port (`E2E_PORT` überschreibt), `PUBLIC_URL=http://127.0.0.1:<port>`, `N
 | `ausdruckssache.spec.ts` | ganze Partie zu dritt mit allen drei Arten; Teams zu viert mit Aufpasser |
 | `einerbleibt.spec.ts` | zwei Runden zu zweit: falsche Antwort, Aufgeben, Joker, Endstand |
 | `reingefallen.spec.ts` | zehn Aufgaben zu zweit, Auflösung auf TV und Handy stimmt überein |
+| `blackjack.spec.ts` | drei Runden zu zweit gegen den Dealer bis zum Ergebnis, Chips rechnen richtig ab |
 | `letztesprozent.spec.ts` | kurze Leiter zu zweit bis zum Endstand, Joker nur wo erlaubt |
 | `quiz.spec.ts` | 8 Handys (Chromium + WebKit) komplett, 9. Handy abgewiesen; Solo-Quiz auf dem iPhone (Einstellungen per D-Pad) |
 | `tictactoe.spec.ts` | gegen Computer (leicht), 2 Spieler mit Revanche/Serienstand, 3 Spieler → Auswahl + Zuschauer |
